@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CTASection } from "@/components/cta-section";
-import { BookingReviewSection } from "@/components/booking-review-section";
+import { GuestReviewsSection } from "@/components/guest-reviews-section";
 import { FAQSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
 import { PhotoSection } from "@/components/photo-section";
@@ -86,7 +86,7 @@ export default function Home() {
         </div>
       </section>
       <FAQSection />
-      <BookingReviewSection />
+      <GuestReviewsSection />
       <CTASection title="Doprajte si pár dní spolu." text="Vyberte si termín a ozvite sa nám. Radi vám pomôžeme naplánovať pobyt v Pallovom Dvore." secondary={{ label: "Pozrieť ubytovanie", href: "/ubytovanie" }} />
     </>
   );

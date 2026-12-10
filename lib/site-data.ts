@@ -21,8 +21,48 @@ export const site = {
     label: "Vynikajúce",
     reviewCount: 3,
   },
+  // Profil v Mapách Google (CID miesta); hodnotenie sa aktualizuje ručne.
+  googleMapsUrl: "https://www.google.com/maps?cid=1379700900305853733",
+  googleRating: {
+    value: "5,0",
+    reviewCount: 2,
+  },
   url: siteUrl,
 };
+
+export type ReviewSource = {
+  name: string;
+  value: string;
+  scale: string;
+  label?: string;
+  reviewCount: number;
+  countWords: [string, string, string];
+  url: string;
+  linkLabel: string;
+};
+
+// Hodnotenia overené ručne 10. decembra 2026; pri zmene na Bookingu alebo Googli ich treba prepísať.
+export const reviewSources: ReviewSource[] = [
+  {
+    name: "Booking.com",
+    value: site.bookingRating.value,
+    scale: "z 10",
+    label: site.bookingRating.label,
+    reviewCount: site.bookingRating.reviewCount,
+    countWords: ["hodnotenie", "hodnotenia", "hodnotení"],
+    url: site.bookingUrl,
+    linkLabel: "Hodnotenia na Booking.com",
+  },
+  {
+    name: "Google",
+    value: site.googleRating.value,
+    scale: "z 5 ★",
+    reviewCount: site.googleRating.reviewCount,
+    countWords: ["recenzia", "recenzie", "recenzií"],
+    url: site.googleMapsUrl,
+    linkLabel: "Recenzie na Google",
+  },
+];
 
 export const contact = {
   phone: "0904 955 600",
@@ -677,7 +717,7 @@ export const structuredData = {
         contactType: "reservations",
         availableLanguage: ["sk"],
       },
-      sameAs: [site.bookingUrl],
+      sameAs: [site.bookingUrl, site.googleMapsUrl],
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: site.bookingRating.numericValue,
