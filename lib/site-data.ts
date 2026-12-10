@@ -175,13 +175,13 @@ export const sitemapPages = [
           path: christmasOffer.path,
           changeFrequency: "weekly",
           priority: 0.85,
-          images: [christmasOffer.image],
+          images: [images.hero],
         },
         {
           path: silvesterOffer.path,
           changeFrequency: "weekly",
           priority: 0.85,
-          images: [images.saunaTub],
+          images: [images.hero],
         },
       ] satisfies SitemapPage[])
     : []),
@@ -375,7 +375,7 @@ export const minimumStay = [
   "Mimo sezóny: minimálne 2 noci",
   "Leto, sviatky a prázdniny: minimálne 3 noci",
   "Sezóna: minimálne 3 noci",
-  "Silvester: balík na 3 noci (30. 12. – 2. 1.) pre celý objekt alebo jednu jednotku",
+  "Vianoce (noci 23. – 29. 12.) a Silvester (30. 12. – 2. 1.): minimálne 3 noci",
 ];
 
 export const priceNotes = [
@@ -387,6 +387,7 @@ export const priceNotes = [
   "Sauna a vonkajšia kaďa sú účtované ako príplatok, ak nie je uvedené inak.",
   "Za záverečné upratovanie sa účtuje poplatok 69 € za jednu ubytovaciu jednotku alebo 129 € za celý objekt.",
   "Pri nástupe sa vyberá vratná kaucia 200 € za pobyt. Po odubytovaní sa vracia v prípade, že na objekte nevznikli žiadne škody.",
+  "Na Vianoce (noci 23. – 29. 12.) a Silvester (noci 30. 12. – 1. 1.) platia sviatočné ceny uvedené v cenníku.",
   "Presná cena bude potvrdená pri overení dostupnosti termínu.",
   "Odoslanie dopytu je nezáväzné.",
 ];

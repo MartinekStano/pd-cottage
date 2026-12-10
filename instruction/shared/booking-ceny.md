@@ -63,8 +63,8 @@ Web: celý objekt 1 390 € za 3 noci, sauna a kaďa v cene. Na Bookingu sa cel�
 
 - **Web má nižšie ceny ako Booking.** Tabuľka v bode 1 sú ceny webu; na Bookingu nastav ceny s príplatkom (výšku určí majiteľ, napr. + 15 – 20 %). Dnešných približne + 40 % môže ostať, ak to majiteľ chce.
 - **Na Silvestra sa dá prenajať aj jedna jednotka.**
-- **Silvestrovský balík (návrh):** 30. 12. – 2. 1., 3 noci; web celý objekt 1 390 €, jednotka 749 €, sauna, kaďa a upratovanie v cene. Na Bookingu nastav pre tieto noci minimum 3 noci a cenu jednotky s príplatkom (napr. 749 € + 20 % ≈ 899 € za 3 noci). Podrobnosti v `../pages/holiday-offers.md`.
-- **Vianočný bonus** (sauna a kaďa v cene pri 3+ nociach 19. – 30. 12.) platí iba pre priame rezervácie.
+- **Sviatočné ceny na webe** (za jednotku a noc, celý objekt 2 ×): Vianoce, noci 23. – 29. 12., bežne 239 € (Ne – Št) / 269 € (Pi – So), akcia 219 €; Silvester, noci 30. 12. – 1. 1., bežne 459 €, akcia 399 €. Minimum 3 noci. Počas akcie sauna a kaďa so zľavou 20 %. Podrobnosti v `../pages/holiday-offers.md`.
+- **Booking pre sviatočné noci:** nastav aspoň bežnú sviatočnú cenu webu, teda jednotka 23. – 29. 12. 239 € (Ne – Št) / 269 € (Pi – So) a 30. 12. – 1. 1. 459 € za noc, alebo vyššiu s príplatkom; minimum 3 noci (dnes je na Vianoce minimum 2 noci). Na Bookingu 10. 12. stála jednotka na 4 silvestrovské noci 2 255 € (asi 564 € za noc), čo je nad cenou webu. Akciové ceny a zľava na wellness platia iba pri priamej rezervácii.
 
 ## Rozhodnutia pred úpravou (pôvodný zoznam)
 

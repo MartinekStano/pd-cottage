@@ -17,6 +17,11 @@ type ImageCredit = {
   licenseHref: string;
 };
 
+// One height for every subpage hero, so the page below does not jump between pages.
+// Each value fits the tallest hero content at that width (measured 10. 12. 2026: Atrakcie on a
+// 360 px phone 688 px, 502 px from 640 px, 527 px from 1024 px). Raise it if a longer title is added.
+export const subpageHeroHeight = "min-h-[43rem] sm:min-h-[32rem] lg:min-h-[33.5rem]";
+
 type HeroProps = {
   eyebrow?: string;
   title: string;
@@ -79,7 +84,7 @@ export function Hero({
   return (
     <section
       className={`relative isolate flex overflow-hidden bg-[var(--dark)] ${
-        home ? "min-h-[68svh]" : "min-h-[46svh]"
+        home ? "min-h-[68svh]" : subpageHeroHeight
       }`}
     >
       <Image

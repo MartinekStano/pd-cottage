@@ -2,18 +2,24 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/cta-section";
 import { HolidayEvents } from "@/components/holiday-events";
-import { PriceCard } from "@/components/price-card";
+import { HolidayHero } from "@/components/holiday-hero";
+import { PromoPriceCard } from "@/components/promo-price-card";
+import { ResponsiveTable } from "@/components/responsive-table";
 import { SectionHeader } from "@/components/section-header";
-import { SilvesterHero } from "@/components/silvester-hero";
-import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
+import {
+  christmasOffer,
+  holidaySeason,
+  holidayWellness,
+  silvesterOffer,
+} from "@/lib/holiday-offers";
 import { images, pageMetadata, site } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Silvester 2026 na chate v Lutišiach",
   description:
-    "Silvestrovský pobyt v Pallovom Dvore od 30. 12. 2026 do 2. 1. 2027: 3 noci so saunou, vonkajšou kaďou a upratovaním v cene. Celá chata pre 16 hostí 1 390 €, jedna jednotka pre 8 hostí 749 €.",
+    "Silvestrovský pobyt v Pallovom Dvore od 30. 12. 2026 do 2. 1. 2027 za akciovú cenu 399 € za noc a jednotku namiesto 459 €. Jedna jednotka pre 8 hostí 1 197 € za 3 noci, celá chata pre 16 hostí 2 394 €.",
   path: silvesterOffer.path,
-  image: images.saunaTub,
+  image: images.hero,
   keywords: [
     "Silvester na chate 2026",
     "silvestrovský pobyt Kysuce",
@@ -42,7 +48,7 @@ const program = [
   {
     day: "2. 1.",
     title: "Odchod",
-    text: "Odchod do 11:00. Ak sa vám ešte nechce domov, pobyt môžete predĺžiť o noc podľa cenníka.",
+    text: "Odchod do 11:00. Ak sa vám ešte nechce domov, pobyt môžete predĺžiť o noc.",
   },
 ];
 
@@ -53,37 +59,39 @@ export default function SilvesterPage() {
 
   return (
     <>
-      <SilvesterHero
+      <HolidayHero
+        variant="silvester"
         eyebrow={`Silvester · ${silvesterOffer.dateLabel}`}
         title="Silvester v Pallovom Dvore"
-        year="2027"
-        subtitle="Tri noci na chate v Lutišiach s vlastnou saunou a horúcou kaďou vo dvore. Rok ukončíte v pokoji so svojimi ľuďmi, bez rezervácií v reštaurácii a bez cestovania domov."
+        subtitle={`Tri noci na chate v Lutišiach s vlastnou saunou a horúcou kaďou vo dvore. Teraz za akciovú cenu ${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}.`}
         actions={[
           { label: "Rezervovať Silvester", href: site.ctaHref },
-          { label: "Čo je v cene", href: "#balik" },
+          { label: "Pozrieť ceny", href: "#balik" },
         ]}
       />
 
       <section className="section-pad scroll-mt-28" id="balik">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionHeader
-            eyebrow="Silvestrovský balík"
-            title="Konečná cena za celé 3 noci"
-            text="Vyberte si celú chatu pre veľkú partiu alebo jednu samostatnú jednotku. Sauna, kaďa aj záverečné upratovanie sú v cene, nič ďalšie nedoplácate."
+            eyebrow="Silvestrovská akcia"
+            title={`${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}`}
+            text="Akciová cena za jednu jednotku a noc pri priamej rezervácii, celý objekt má dvojnásobnú cenu. Pobyt na Silvestra je na 3 noci, od 30. 12. do 2. 1."
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:items-start">
             {silvesterOffer.packages.map((item, index) => (
-              <PriceCard
-                highlighted={index === 0}
-                items={[item.capacity, ...silvesterOffer.included.slice(1, 3)]}
+              <PromoPriceCard
+                capacity={item.capacity}
+                detail={item.perNight}
+                highlighted={index === 1}
                 key={item.title}
-                price={item.price}
-                text={item.priceNote}
+                note="za 3 noci spolu"
+                promo={item.promo}
+                regular={item.regular}
                 title={item.title}
               />
             ))}
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm" data-animate>
-              <h3 className="font-serif text-2xl leading-tight">V cene balíka</h3>
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm md:col-span-2 lg:col-span-1" data-animate>
+              <h3 className="font-serif text-2xl leading-tight">Čo je dobré vedieť</h3>
               <ul className="mt-5 grid gap-3 text-sm leading-6">
                 {silvesterOffer.included.map((item) => (
                   <li className="flex gap-3" key={item}>
@@ -100,6 +108,10 @@ export default function SilvesterPage() {
                   </dd>
                 </div>
                 <div>
+                  <dt className="font-semibold">Upratovanie</dt>
+                  <dd className="text-[var(--muted)]">{silvesterOffer.cleaning}</dd>
+                </div>
+                <div>
                   <dt className="font-semibold">Dlhší pobyt</dt>
                   <dd className="text-[var(--muted)]">{silvesterOffer.extraNight}</dd>
                 </div>
@@ -110,23 +122,32 @@ export default function SilvesterPage() {
               </dl>
             </div>
           </div>
-          <p className="mt-6 text-sm leading-6 text-[var(--muted)]">
-            Pri priamej rezervácii u nás platíte menej ako cez rezervačné portály. Termín
-            potvrdíme po overení dostupnosti; jednotky ML a PS sa dajú rezervovať aj samostatne.
-          </p>
         </div>
       </section>
 
       <section className="section-pad bg-[var(--surface)]">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:px-10">
           <SectionHeader
-            eyebrow="Ako môže vyzerať váš Silvester"
-            title="Štyri dni bez zhonu"
+            eyebrow="Sauna a kaďa"
+            title={`Wellness so zľavou ${holidayWellness.discount}`}
+            text="Počas silvestrovského pobytu máte saunu aj vonkajšiu kaďu lacnejšie. Ceny platia za deň využitia."
           />
+          <ResponsiveTable
+            caption="Ceny sauny a kade počas silvestrovskej akcie"
+            compact
+            headers={["Služba", "Bežne", "Počas akcie"]}
+            rows={holidayWellness.rows}
+          />
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+          <SectionHeader eyebrow="Ako môže vyzerať váš Silvester" title="Štyri dni bez zhonu" />
           <ol className="stagger-list mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {program.map((step) => (
               <li
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-6"
+                className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
                 data-animate
                 key={step.day}
               >
@@ -149,7 +170,7 @@ export default function SilvesterPage() {
       <CTASection
         title="Zarezervujte si Silvester na chate"
         text="Napíšte nám, koľko vás príde a či chcete celú chatu alebo jednu jednotku. Dostupnosť potvrdíme čo najskôr."
-        secondary={{ label: "Vianočná ponuka", href: christmasOffer.path }}
+        secondary={{ label: "Vianočná akcia", href: christmasOffer.path }}
       />
     </>
   );

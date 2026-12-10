@@ -1,10 +1,33 @@
-# Vianoce a Silvester 2026 – ponuky a vianočný vzhľad
+# Vianoce a Silvester 2026 – sviatočné ceny, akcie a vianočný vzhľad
 
 ## Účel
 
-Sezónna promo kampaň pripravená 10. decembra 2026. Má predať voľné vianočné a silvestrovské termíny priamo cez web, kde sú ceny nižšie ako na Booking.com (rozhodnutie majiteľa z 10. 12. 2026). Na Silvestra sa dá prenajať celý objekt aj jedna jednotka.
+Sezónna kampaň pripravená 10. decembra 2026. Má predať voľné vianočné a silvestrovské termíny priamo cez web, kde sú ceny nižšie ako na Booking.com. Na Vianoce aj na Silvestra sa dá prenajať celý objekt alebo jedna jednotka.
 
-Ceny a podmienky ponúk sú **návrh na schválenie majiteľom**. Menia sa na jednom mieste v `lib/holiday-offers.ts`.
+Ceny schválil majiteľ 10. 12. 2026. Všetky sviatočné a akciové ceny sa menia na jednom mieste, v `holidayPrices` v `lib/holiday-offers.ts`. Z nich sa prepočítajú ceny celého objektu, súčty za 3 noci, príklady aj texty na webe.
+
+## Ceny (schválené 10. 12. 2026)
+
+Ceny sú za jednu jednotku (ML alebo PS, do 8 hostí) a noc. Celý objekt (do 16 hostí) má dvojnásobnú cenu.
+
+| Obdobie | Bežná cena (cenník) | Akcia pri priamej rezervácii |
+| --- | --- | --- |
+| Vianoce, noci 23. – 29. 12. | 239 € Ne – Št, 269 € Pi – So | 219 € každú noc |
+| Silvester, noci 30. 12. – 1. 1. | 459 € | 399 € |
+
+| Prenájom | Vianoce bežne | Vianoce akcia | Silvester bežne | Silvester akcia |
+| --- | --- | --- | --- | --- |
+| Jedna jednotka | 239 € / 269 € | 219 € | 459 € | 399 € |
+| Celý objekt | 478 € / 538 € | 438 € | 918 € | 798 € |
+
+Spoločné podmienky:
+
+- minimálne 3 noci;
+- sauna a vonkajšia kaďa so zľavou 20 % počas akcie: kaďa 24 € (bežne 30 €), sauna 20 € (25 €), spolu 36 € (45 €) za deň;
+- upratovanie podľa bežného cenníka: 69 € za jednotku, 129 € za celý objekt;
+- vratná kaucia 200 €.
+
+Noci 19. – 22. 12. a 2. 1. sa účtujú podľa bežného zimného cenníka (jednotka 159 € / 189 €, celý objekt 319 € / 379 €).
 
 ## Čo kampaň zapína
 
@@ -12,56 +35,64 @@ Prepínač `holidaySeason.enabled` v `lib/holiday-offers.ts` naraz ovláda:
 
 - vianočný vzhľad: atribút `data-season="christmas"` na `<html>` mení akcentovú farbu na vianočnú červenú (`--accent`, `--clay` v `app/globals.css`), pridáva zlatú `--gold`;
 - sneženie (`components/snowfall.tsx`) v hero sekciách všetkých stránok, vo fotke na úvode a v tmavých CTA sekciách; pri `prefers-reduced-motion` je vypnuté;
-- vianočnú lištu nad hlavičkou s odkazmi na obe ponuky (`components/holiday-bar.tsx`);
+- vianočnú lištu nad hlavičkou s odkazmi na obe akcie (`components/holiday-bar.tsx`);
 - zvýraznenú položku menu `Vianoce a Silvester` s podpoložkami `Vianočný pobyt` a `Silvester 2026` (desktop aj mobil);
 - sekciu `Vianoce a Silvester na chate` na úvode hneď pod základnými údajmi (`components/holiday-offers-section.tsx`), sviatočné eyebrow a štítok na fotke v hero;
+- akciové ceny v cenníku (preškrtnutá bežná cena pri Silvestri, box s akciou pri sviatočných cenách);
 - podstránky `/vianoce` a `/silvester` a ich záznam v sitemap. Pri vypnutej sezóne vracajú 404 (`notFound()`), aby neostali staré ponuky.
 
-Na chatu nemáme zimné fotografie, preto zimnú atmosféru dotvára sneženie a farby, nie úprava fotiek.
+Tabuľka **Sviatočné ceny** v cenníku (`/cennik#sviatky`, dáta `holidayPriceRows`) zostáva aj po vypnutí sezóny; ukazuje bežné sviatočné ceny bez akcie.
+
+## Vizuál bez fotiek
+
+Na chatu nemáme zimné ani nočné fotografie a zimné fotky z okolia sa nehodili. Obe podstránky preto majú hero bez fotky (`components/holiday-hero.tsx`) s kreslenou scénou z `components/holiday-art.tsx`:
+
+- **Vianoce:** tmavozelená nočná obloha, zlatý obrysový vianočný stromček s blikajúcimi svetielkami a sneženie (štýly `.christmas-sky`, `.twinkle`);
+- **Silvester:** tmavomodrá nočná obloha, jemný zlatý ohňostroj, obrys „2027“ a sneženie (štýly `.silvester-sky`, `.firework`, `.holiday-outline`).
+
+Rovnaké scény v menšej verzii (`HolidayBackdrop compact`) sú na kartách akcií na úvode a na karte Silvestra na stránke Vianoc. Pri `prefers-reduced-motion` sa ohňostroj ani svetielka nehýbu a sneženie je vypnuté.
 
 ## Silvester – `/silvester`
 
-| Položka | Návrh |
+| Položka | Hodnota |
 | --- | --- |
 | Termín | 30. 12. 2026 – 2. 1. 2027, 3 noci (príchod st 30. 12. od 15:00, odchod so 2. 1. do 11:00) |
-| Celý objekt (až 16 hostí) | 1 390 € za 3 noci (cena, ktorá už bola na webe) |
-| Jedna jednotka (až 8 hostí) | 749 € za 3 noci |
-| V cene | ubytovanie, sauna a vonkajšia kaďa počas celého pobytu, záverečné upratovanie, parkovanie, Wi-Fi |
-| Predĺženie | 29. 12. alebo 2. 1. podľa cenníka: jednotka 159 € / 189 €, celý objekt 319 € / 379 € |
+| Jedna jednotka (až 8 hostí) | 1 197 € za 3 noci namiesto 1 377 € (399 € / noc namiesto 459 €) |
+| Celý objekt (až 16 hostí) | 2 394 € za 3 noci namiesto 2 754 € (798 € / noc namiesto 918 €) |
+| Sauna a kaďa | so zľavou 20 % |
+| Upratovanie | 69 € za jednotku, 129 € za celý objekt |
+| Predĺženie | 29. 12. za vianočnú akciovú cenu 219 € (celý objekt 438 €), 2. 1. podľa cenníka 189 € (379 €) |
 | Kaucia | 200 € |
 
-Pre porovnanie: bežný cenník za tie isté 3 noci (st, št, pi) je jednotka 507 € + 69 € upratovanie + wellness 3 × 45 €, celý objekt 1 017 € + 129 € + 3 × 45 €. Silvestrovský balík je teda sviatočná cena, nie zľava; stránka preto zdôrazňuje konečnú cenu bez doplatkov a nižšiu cenu ako na portáloch, nie „ušetrenie“. Na Bookingu stála 10. 12. jedna jednotka na 4 silvestrovské noci 2 255 €.
-
-Obsah stránky: hero bez fotky – silvestrovská nočná obloha so snežením, jemným zlatým ohňostrojom a obrysom „2027“ (`components/silvester-hero.tsx`, štýly `.silvester-sky`, `.firework` v `app/globals.css`; zimné fotky z okolia sa na Silvester nehodili a nočnú fotku chaty nemáme), balíky (`#balik`), rámec „Štyri dni bez zhonu“ (30. 12. – 2. 1.), overené podujatia z `lib/events-data.ts` (Vychylovka, silvestrovský pochod na Hladký vrch, Silvester v Čadci, Vianočná Žilina so Silvestrom o 20:00, ľadové mestečko v Čadci), CTA na formulár a odkaz na vianočnú ponuku.
+Obsah stránky: hero s nočnou oblohou, akciové karty s preškrtnutou bežnou cenou (`components/promo-price-card.tsx`) a box „Čo je dobré vedieť“ (`#balik`), tabuľka wellness so zľavou, rámec „Štyri dni bez zhonu“ (30. 12. – 2. 1.), overené podujatia z `lib/events-data.ts` (Vychylovka, silvestrovský pochod na Hladký vrch, Silvester v Čadci, Vianočná Žilina so Silvestrom o 20:00, ľadové mestečko v Čadci), CTA na formulár a odkaz na vianočnú akciu.
 
 ## Vianoce – `/vianoce`
 
-| Položka | Návrh |
+| Položka | Hodnota |
 | --- | --- |
-| Termín | pobyty 19. – 30. 12. 2026, odchod najneskôr 30. 12. (nadväzuje na Silvester) |
+| Akciové noci | 23. – 29. 12. 2026 (odchod najneskôr 30. 12., nadväzuje na Silvester) |
+| Akcia | 219 € za noc a jednotku namiesto 239 € (Ne – Št) / 269 € (Pi – So); celý objekt 438 € namiesto 478 € / 538 € |
 | Podmienka | minimálne 3 noci, jedna jednotka aj celý objekt |
-| Bonus | sauna a vonkajšia kaďa v cene počas celého pobytu (bežne 45 € / deň, pri 3 nociach 135 €) |
-| Ceny | bežný zimný cenník: jednotka 159 € (Ne – Št) / 189 € (Pi – So), celý objekt 319 € / 379 €, upratovanie 69 € / 129 € |
-| Príklad 23. – 26. 12. | jednotka 507 € + 69 € = 576 €, celý objekt 1 017 € + 129 € = 1 146 € |
+| Sauna a kaďa | so zľavou 20 % |
+| Príklad 23. – 26. 12. (st, št, pi) | jednotka 657 € namiesto 747 €, s upratovaním 726 €; celý objekt 1 314 € namiesto 1 494 €, s upratovaním 1 443 € |
 
-Obsah stránky: hero so zimnou fotkou kaplnky v Oščadnici (Wikimedia Commons, Pudelek, CC BY-SA 4.0, autor a licencia sú v rohu fotky; rovnaká fotka je na karte Vianoc na úvode), bonus a podmienky, cenová tabuľka, výpočet príkladu, overené podujatia (viaNOCný beh v Krásne, otvorenie Veľkej Rače s kapustnicou 25. 12., Štefanský výstup na Vreteň, Vychylovka, Vianočná Žilina, ľadové mestečko v Čadci), karta so Silvestrom a CTA.
+Obsah stránky: hero s vianočným stromčekom, akciová cena s podmienkami, tabuľka bežných a akciových cien, výpočet príkladu, tabuľka wellness so zľavou, overené podujatia (viaNOCný beh v Krásne, otvorenie Veľkej Rače s kapustnicou 25. 12., Štefanský výstup na Vreteň, Vychylovka, Vianočná Žilina, ľadové mestečko v Čadci), karta so Silvestrom a CTA.
 
 ## Dostupnosť
 
-Na Booking.com boli 10. 12. 2026 v overených termínoch voľné obe jednotky (napr. 19. – 22. 12., 23. – 26. 12., 26. – 28. 12., 29. 12. – 2. 1. a 1. – 5. 1.). Priame rezervácie mimo Bookingu tam vidieť nie sú, preto pred zverejnením over dostupnosť u majiteľa. Keď sa termín obsadí, uprav text alebo ponuku v `lib/holiday-offers.ts`.
+Na Booking.com boli 10. 12. 2026 v overených termínoch voľné obe jednotky (napr. 19. – 22. 12., 23. – 26. 12., 27. – 31. 12., 29. 12. – 2. 1. a 1. – 5. 1.); pre 26. – 29. 12. Booking hlásil, že nemá voľné izby. Priame rezervácie mimo Bookingu tam vidieť nie sú, preto pred zverejnením over dostupnosť u majiteľa. Keď sa termín obsadí, uprav text alebo ponuku v `lib/holiday-offers.ts`.
 
 ## Booking.com
 
-Web má byť lacnejší ako Booking. Silvester na Bookingu nastav na rovnaké 3 noci (30. 12. – 2. 1.) s príplatkom podľa `shared/booking-ceny.md`; vianočný bonus (sauna a kaďa v cene) je iba pre priame rezervácie.
+Web má byť lacnejší ako Booking. Odporúčané nastavenie na Bookingu je v `shared/booking-ceny.md`: sviatočné noci aspoň za bežnú sviatočnú cenu (Vianoce 239 € / 269 €, Silvester 459 € za jednotku), minimálne 3 noci. Akciové ceny a zľava na wellness platia iba pri priamej rezervácii.
 
 ## Vypnutie po sezóne
 
-Po 6. 1. 2027 nastav `holidaySeason.enabled` na `false`, spusti build a nasaď. Web sa vráti do bežného vzhľadu, z menu a sitemap zmiznú `/vianoce` a `/silvester` a stránky vrátia 404. Karta Silvestra v cenníku zostane (dátumy berie z `silvesterOffer`); pred ďalšou sezónou aktualizuj dátumy, ceny a výber podujatí.
+Po 6. 1. 2027 nastav `holidaySeason.enabled` na `false`, spusti build a nasaď. Web sa vráti do bežného vzhľadu, z menu a sitemap zmiznú `/vianoce` a `/silvester` a stránky vrátia 404. V cenníku zostane tabuľka sviatočných cien a karty Silvestra s bežnou cenou; pred ďalšou sezónou aktualizuj dátumy, ceny a výber podujatí.
 
 ## Otvorené body pre majiteľa
 
-1. Schváliť ceny: Silvester jednotka 749 € (polovica celého objektu je 695 €), celý objekt 1 390 € vrátane upratovania (doteraz nebolo uvedené, či je upratovanie v cene).
-2. Schváliť vianočný bonus (sauna a kaďa v cene pri 3+ nociach, 19. – 30. 12.).
-3. Potvrdiť, že termíny nie sú obsadené priamymi rezerváciami.
-4. Prípadné doplnky do balíka, ktoré web zatiaľ neuvádza (napr. fľaša sektu, drevo na oheň, neskorší odchod 2. 1.) – iba ak ich majiteľ skutočne zabezpečí.
-5. Darčekový poukaz na pobyt ako vianočný darček – vyžaduje postup vystavenia a uplatnenia, zatiaľ nie je na webe.
+1. Potvrdiť, že termíny nie sú obsadené priamymi rezerváciami.
+2. Nastaviť Booking podľa `shared/booking-ceny.md` (sviatočné ceny, minimum 3 noci).
+3. Prípadné doplnky, ktoré web zatiaľ neuvádza (napr. fľaša sektu, drevo na oheň, neskorší odchod 2. 1.) – iba ak ich majiteľ skutočne zabezpečí.
+4. Darčekový poukaz na pobyt ako vianočný darček – vyžaduje postup vystavenia a uplatnenia, zatiaľ nie je na webe.

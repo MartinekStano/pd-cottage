@@ -369,7 +369,7 @@ summary::-webkit-details-marker {
   opacity: var(--o);
 }
 
-/* Silvestrovská nočná obloha (components/silvester-hero.tsx). */
+/* Sviatočné pozadia bez fotky (components/holiday-art.tsx). */
 .silvester-sky {
   background:
     radial-gradient(ellipse at 78% 22%, rgba(214, 178, 94, 0.22), transparent 42%),
@@ -378,11 +378,33 @@ summary::-webkit-details-marker {
     linear-gradient(160deg, #0d1628 0%, #142038 48%, #1b1828 100%);
 }
 
-.silvester-year {
-  font-size: clamp(7rem, 24vw, 19rem);
+.christmas-sky {
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(214, 178, 94, 0.2), transparent 40%),
+    radial-gradient(circle at 12% 92%, rgba(168, 52, 42, 0.32), transparent 40%),
+    radial-gradient(circle at 95% 100%, rgba(168, 52, 42, 0.2), transparent 32%),
+    linear-gradient(160deg, #102019 0%, #17291f 50%, #1d1a1a 100%);
+}
+
+.holiday-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(214, 178, 94, 0.55);
   opacity: 0.9;
+}
+
+.twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .firework {
@@ -437,6 +459,11 @@ summary::-webkit-details-marker {
 
   .snowfall {
     display: none;
+  }
+
+  .twinkle {
+    animation: none;
+    opacity: 0.85;
   }
 
   .firework {

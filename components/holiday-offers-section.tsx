@@ -1,28 +1,32 @@
-import Image from "next/image";
 import Link from "next/link";
 import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
-import { images } from "@/lib/site-data";
+import { HolidayBackdrop, type HolidayVariant } from "./holiday-art";
 import { SnowflakeIcon } from "./holiday-bar";
 import { Snowfall } from "./snowfall";
 
-const offers = [
+const offers: {
+  href: string;
+  variant: HolidayVariant;
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: string;
+}[] = [
   {
     href: christmasOffer.path,
+    variant: "christmas",
     eyebrow: `Vianoce · ${christmasOffer.dateLabel}`,
     title: "Vianoce na chate",
-    text: "Pri pobyte od 3 nocí máte saunu a vonkajšiu kaďu v cene. Jedna jednotka od 159 € za noc.",
-    cta: "Vianočná ponuka",
-    image: christmasOffer.image,
-    alt: christmasOffer.imageAlt,
+    text: `${christmasOffer.promoPerNight} za noc namiesto ${christmasOffer.regularRange} na noci 23. – 29. 12. Sauna a kaďa o 20 % lacnejšie.`,
+    cta: "Vianočná akcia",
   },
   {
     href: silvesterOffer.path,
+    variant: "silvester",
     eyebrow: `Silvester · ${silvesterOffer.dateLabel}`,
     title: "Silvester v Pallovom Dvore",
-    text: "Tri noci so saunou, kaďou a upratovaním v cene. Celá chata 1 390 €, jedna jednotka 749 €.",
-    cta: "Silvestrovský balík",
-    image: images.saunaTub,
-    alt: "Sauna a vonkajšia kúpacia kaďa vo dvore chaty",
+    text: `${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}. Jedna jednotka ${silvesterOffer.packages[0].promo} za 3 noci, celá chata ${silvesterOffer.packages[1].promo}.`,
+    cta: "Silvestrovská akcia",
   },
 ];
 
@@ -40,7 +44,7 @@ export function HolidayOffersSection() {
           <div>
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
               <SnowflakeIcon className="h-4 w-4" />
-              Sviatočné ponuky
+              Sviatočné akcie
             </p>
             <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
               Vianoce a Silvester na chate
@@ -53,18 +57,12 @@ export function HolidayOffersSection() {
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {offers.map((offer) => (
             <Link
-              className="group grid overflow-hidden rounded-lg bg-[var(--surface)] text-[var(--text)] shadow-lg transition duration-300 pressable hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] sm:grid-cols-[0.9fr_1.1fr]"
+              className="group grid overflow-hidden rounded-lg bg-[var(--surface)] text-[var(--text)] shadow-lg transition duration-300 pressable hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] sm:grid-cols-[0.8fr_1.2fr]"
               href={offer.href}
               key={offer.href}
             >
-              <div className="relative aspect-[16/10] sm:aspect-auto sm:min-h-56">
-                <Image
-                  alt={offer.alt}
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                  fill
-                  sizes="(max-width: 639px) 100vw, (max-width: 767px) 45vw, 25vw"
-                  src={offer.image}
-                />
+              <div className="relative isolate aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-56">
+                <HolidayBackdrop compact variant={offer.variant} />
               </div>
               <div className="flex flex-col p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">

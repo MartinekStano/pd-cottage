@@ -6,7 +6,13 @@ import { ImageCard } from "@/components/image-card";
 import { PriceCard } from "@/components/price-card";
 import { ResponsiveTable } from "@/components/responsive-table";
 import { SectionHeader } from "@/components/section-header";
-import { holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
+import { PromoPriceCard } from "@/components/promo-price-card";
+import {
+  christmasOffer,
+  holidayPriceRows,
+  holidaySeason,
+  silvesterOffer,
+} from "@/lib/holiday-offers";
 import {
   images,
   minimumStay,
@@ -125,6 +131,41 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section className="section-pad border-t border-[var(--border)]" id="sviatky">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:px-10">
+          <div>
+            <SectionHeader
+              eyebrow="Vianoce a Silvester"
+              title="Sviatočné ceny"
+              text="Na noci 23. – 29. 12. a 30. 12. – 1. 1. platia sviatočné ceny. Celý objekt má dvojnásobnú cenu jednej jednotky. Minimálny pobyt sú 3 noci."
+            />
+            {holidaySeason.enabled ? (
+              <div className="mt-6 rounded-lg border border-[var(--accent)] bg-[var(--bg)] p-5 text-sm leading-6" data-animate>
+                <p className="font-semibold text-[var(--accent)]">Akcia pri priamej rezervácii</p>
+                <p className="mt-1 text-[var(--muted)]">
+                  Vianoce {christmasOffer.promoPerNight} za noc namiesto {christmasOffer.regularRange},
+                  Silvester {silvesterOffer.promoPerNight} za noc namiesto {silvesterOffer.regularPerNight}
+                  {" "}(za jednotku). Sauna a kaďa so zľavou 20 %.
+                </p>
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+                  <Link className="text-[var(--accent)] underline underline-offset-4" href={christmasOffer.path}>
+                    Vianočná akcia
+                  </Link>
+                  <Link className="text-[var(--accent)] underline underline-offset-4" href={silvesterOffer.path}>
+                    Silvestrovská akcia
+                  </Link>
+                </p>
+              </div>
+            ) : null}
+          </div>
+          <ResponsiveTable
+            caption="Sviatočné ceny na Vianoce a Silvester"
+            headers={["Obdobie", "Nedeľa - štvrtok", "Piatok - sobota"]}
+            rows={holidayPriceRows}
+          />
+        </div>
+      </section>
+
       <section className="section-pad bg-[var(--surface)]">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:items-start lg:px-10">
           <div>
@@ -168,25 +209,37 @@ export default function PricingPage() {
             <SectionHeader
               eyebrow="Vybrané termíny"
               title="Silvestrovský pobyt"
-              text={`Silvestrovský balík na 3 noci (${silvesterOffer.dateLabel}) pre celú chatu alebo jednu jednotku. Sauna, vonkajšia kaďa a záverečné upratovanie sú v cene.`}
+              text={`Na Silvestra prenajímame chatu na 3 noci (${silvesterOffer.dateLabel}), jednu jednotku aj celý objekt. Bežná cena je ${silvesterOffer.regularPerNight} za noc a jednotku.`}
             />
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              {silvesterOffer.packages.map((item, index) => (
-                <PriceCard
-                  highlighted={index === 0}
-                  key={item.title}
-                  price={`${item.price} / 3 noci`}
-                  text={`${item.capacity}. Vratná kaucia: 200 €.`}
-                  title={`Silvester – ${item.title.toLowerCase()}`}
-                />
-              ))}
+              {silvesterOffer.packages.map((item, index) =>
+                holidaySeason.enabled ? (
+                  <PromoPriceCard
+                    capacity={item.capacity}
+                    highlighted={index === 1}
+                    key={item.title}
+                    note="za 3 noci spolu"
+                    promo={item.promo}
+                    regular={item.regular}
+                    title={`Silvester – ${item.title.toLowerCase()}`}
+                  />
+                ) : (
+                  <PriceCard
+                    highlighted={index === 1}
+                    key={item.title}
+                    price={`${item.regular} / 3 noci`}
+                    text={`${item.capacity}. Vratná kaucia: 200 €.`}
+                    title={`Silvester – ${item.title.toLowerCase()}`}
+                  />
+                ),
+              )}
             </div>
             {holidaySeason.enabled ? (
               <Link
                 className="mt-6 inline-block text-sm font-semibold text-[var(--accent)] underline underline-offset-8"
                 href={silvesterOffer.path}
               >
-                Pozrieť silvestrovskú ponuku ↗
+                Pozrieť silvestrovskú akciu ↗
               </Link>
             ) : null}
           </div>

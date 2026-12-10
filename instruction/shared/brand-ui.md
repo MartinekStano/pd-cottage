@@ -120,3 +120,15 @@ Domov používa svetlé textové hero vedľa fotografie bez tmavého prekrytia. 
 ## Konzistencia naprieč stránkami
 
 Verejné názvy jednotiek sú vždy `ML – Pallov Dvor (bližšie k ceste)` a `PS – Pallov Dvor (bližšie k saune)`; polohy a podlažia sa preberajú z `lib/photography.ts`. Fotosekcie a obrázkové karty uvádzajú skutočné zaradenie. Z jednotky odkazovať priamo na jej album. Aktuálna stránka je označená v desktopovej aj mobilnej navigácii (`aria-current`); rodičovská položka zvýrazňuje aj svoje podstránky. Dlhé mobilné menu sa posúva vo vlastnom priestore. Primárne CTA zostáva `Overiť dostupnosť termínu`, sekundárne musí mať iný cieľ. Opakované všeobecné karty nahrádzať konkrétnymi informáciami a fotografiami, nie ďalším vizuálnym štýlom.
+
+## Jednotná výška hero na podstránkach (10. 12. 2026)
+
+Všetky podstránky (okrem úvodu) majú hero rovnako vysoké, aby obsah pod ním pri prechode medzi stránkami neposkakoval. Výška je v konštante `subpageHeroHeight` v `components/hero.tsx` a používa ju aj sviatočné hero `components/holiday-hero.tsx`:
+
+| Šírka obrazovky | Výška hero |
+| --- | --- |
+| do 639 px (mobil) | 43rem = 688 px |
+| 640 – 1023 px | 32rem = 512 px |
+| od 1024 px | 33,5rem = 536 px |
+
+Hodnoty zodpovedajú najvyššiemu obsahu hero pri danej šírke (namerané 10. 12. 2026: na mobile s 360 px `/atrakcie` 688 px, od 640 px 502 px, od 1024 px 527 px). Obsah je vo vnútri vertikálne vycentrovaný. Ak pribudne podstránka s dlhším nadpisom alebo textom v hero, over výšku na 360, 640 a 1024 px a konštantu podľa potreby zvýš, inak bude tá stránka vyššia ako ostatné.

@@ -59,7 +59,7 @@ Prenájom celého objektu je vhodný pre väčšie skupiny hostí, rodiny alebo 
 - Mimo sezóny: minimálne 2 noci
 - Leto, sviatky a prázdniny: minimálne 3 noci
 - Sezóna: minimálne 3 noci
-- Silvester: balík na 3 noci pre celý objekt
+- Vianoce (noci 23. – 29. 12.) a Silvester (30. 12. – 2. 1.): minimálne 3 noci
 
 ## Wellness príplatky
 
@@ -73,6 +73,27 @@ Sauna a vonkajšia kaďa sú dostupné ako doplnkové služby k pobytu. Hostia s
 
 Poznámka: Balík kaďa + sauna pôsobí výhodnejšie než samostatné objednanie oboch služieb.
 
+## Sviatočné ceny (`#sviatky`)
+
+Sekcia je hneď pod cenníkom celého objektu. Dáta: `holidayPriceRows` v `lib/holiday-offers.ts` (ceny v `holidayPrices`). Ceny schválil majiteľ 10. 12. 2026.
+
+Nadpis:
+
+Sviatočné ceny
+
+Text:
+
+Na noci 23. – 29. 12. a 30. 12. – 1. 1. platia sviatočné ceny. Celý objekt má dvojnásobnú cenu jednej jednotky. Minimálny pobyt sú 3 noci.
+
+| Obdobie | Nedeľa - štvrtok | Piatok - sobota |
+| --- | ---: | ---: |
+| Vianoce (noci 23. – 29. 12.) – jedna jednotka | 239 € / noc | 269 € / noc |
+| Vianoce (noci 23. – 29. 12.) – celý objekt | 478 € / noc | 538 € / noc |
+| Silvester (noci 30. 12. – 1. 1.) – jedna jednotka | 459 € / noc | 459 € / noc |
+| Silvester (noci 30. 12. – 1. 1.) – celý objekt | 918 € / noc | 918 € / noc |
+
+Počas sviatočnej sezóny je pod textom box „Akcia pri priamej rezervácii“: Vianoce 219 € za noc namiesto 239 – 269 €, Silvester 399 € namiesto 459 € (za jednotku), sauna a kaďa so zľavou 20 %, s odkazmi na `/vianoce` a `/silvester`.
+
 ## Silvester
 
 Nadpis:
@@ -81,15 +102,14 @@ Silvestrovský pobyt
 
 Text:
 
-Silvestrovský balík na 3 noci (30. 12. 2026 – 2. 1. 2027) pre celú chatu alebo jednu jednotku. Sauna, vonkajšia kaďa a záverečné upratovanie sú v cene.
+Na Silvestra prenajímame chatu na 3 noci (30. 12. 2026 – 2. 1. 2027), jednu jednotku aj celý objekt. Bežná cena je 459 € za noc a jednotku.
 
 Cenové karty (dáta v `lib/holiday-offers.ts`, `silvesterOffer`):
 
-- Silvester – celý objekt: 1 390 € / 3 noci, obe jednotky, až 16 hostí
-- Silvester – jedna jednotka: 749 € / 3 noci, ML alebo PS, až 8 hostí
-- Vratná kaucia: 200 €
+- Silvester – jedna jednotka: 1 377 € / 3 noci, ML alebo PS, až 8 hostí
+- Silvester – celý objekt: 2 754 € / 3 noci, obe jednotky, až 16 hostí
 
-Počas sviatočnej sezóny je pod kartami odkaz na podstránku `/silvester`. Podrobnosti a návrh ponuky: `holiday-offers.md`.
+Počas sviatočnej sezóny sú karty akciové (`components/promo-price-card.tsx`): preškrtnutá bežná cena a akciová cena 1 197 € / 2 394 € za 3 noci, pod nimi odkaz na `/silvester`. Podrobnosti: `holiday-offers.md`.
 
 ## Dôležité informácie
 

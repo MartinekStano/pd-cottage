@@ -83,7 +83,7 @@ export function ResponsiveTable({
                         ? "font-semibold text-[var(--text)]"
                         : "text-right font-serif text-xl text-[var(--accent)]"
                     }`}
-                    key={`${row[0]}-${cell}`}
+                    key={`${row[0]}-${headers[index]}`}
                   >
                     {cell}
                   </td>
