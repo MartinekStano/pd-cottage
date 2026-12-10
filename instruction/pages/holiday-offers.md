@@ -32,7 +32,7 @@ Na chatu nemáme zimné fotografie, preto zimnú atmosféru dotvára sneženie a
 
 Pre porovnanie: bežný cenník za tie isté 3 noci (st, št, pi) je jednotka 507 € + 69 € upratovanie + wellness 3 × 45 €, celý objekt 1 017 € + 129 € + 3 × 45 €. Silvestrovský balík je teda sviatočná cena, nie zľava; stránka preto zdôrazňuje konečnú cenu bez doplatkov a nižšiu cenu ako na portáloch, nie „ušetrenie“. Na Bookingu stála 10. 12. jedna jednotka na 4 silvestrovské noci 2 255 €.
 
-Obsah stránky: hero so snežením, balíky (`#balik`), rámec „Štyri dni bez zhonu“ (30. 12. – 2. 1.), overené podujatia z `lib/events-data.ts` (Vychylovka, silvestrovský pochod na Hladký vrch, Silvester v Čadci, Vianočná Žilina so Silvestrom o 20:00, ľadové mestečko v Čadci), CTA na formulár a odkaz na vianočnú ponuku.
+Obsah stránky: hero bez fotky – silvestrovská nočná obloha so snežením, jemným zlatým ohňostrojom a obrysom „2027“ (`components/silvester-hero.tsx`, štýly `.silvester-sky`, `.firework` v `app/globals.css`; zimné fotky z okolia sa na Silvester nehodili a nočnú fotku chaty nemáme), balíky (`#balik`), rámec „Štyri dni bez zhonu“ (30. 12. – 2. 1.), overené podujatia z `lib/events-data.ts` (Vychylovka, silvestrovský pochod na Hladký vrch, Silvester v Čadci, Vianočná Žilina so Silvestrom o 20:00, ľadové mestečko v Čadci), CTA na formulár a odkaz na vianočnú ponuku.
 
 ## Vianoce – `/vianoce`
 
@@ -44,7 +44,7 @@ Obsah stránky: hero so snežením, balíky (`#balik`), rámec „Štyri dni bez
 | Ceny | bežný zimný cenník: jednotka 159 € (Ne – Št) / 189 € (Pi – So), celý objekt 319 € / 379 €, upratovanie 69 € / 129 € |
 | Príklad 23. – 26. 12. | jednotka 507 € + 69 € = 576 €, celý objekt 1 017 € + 129 € = 1 146 € |
 
-Obsah stránky: hero (jedáleň s červenými kockovanými záclonami), bonus a podmienky, cenová tabuľka, výpočet príkladu, overené podujatia (viaNOCný beh v Krásne, otvorenie Veľkej Rače s kapustnicou 25. 12., Štefanský výstup na Vreteň, Vychylovka, Vianočná Žilina, ľadové mestečko v Čadci), karta so Silvestrom a CTA.
+Obsah stránky: hero so zimnou fotkou kaplnky v Oščadnici (Wikimedia Commons, Pudelek, CC BY-SA 4.0, autor a licencia sú v rohu fotky; rovnaká fotka je na karte Vianoc na úvode), bonus a podmienky, cenová tabuľka, výpočet príkladu, overené podujatia (viaNOCný beh v Krásne, otvorenie Veľkej Rače s kapustnicou 25. 12., Štefanský výstup na Vreteň, Vychylovka, Vianočná Žilina, ľadové mestečko v Čadci), karta so Silvestrom a CTA.
 
 ## Dostupnosť
 

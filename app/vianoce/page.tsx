@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Vianočný pobyt v Pallovom Dvore od 19. do 30. 12. 2026: pri pobyte od 3 nocí sauna a vonkajšia kaďa v cene. Jedna jednotka od 159 € za noc, celá chata pre 16 hostí od 319 € za noc.",
   path: christmasOffer.path,
-  image: images.dining,
+  image: christmasOffer.image,
   keywords: [
     "Vianoce na chate 2026",
     "vianočný pobyt Kysuce",
@@ -34,8 +34,9 @@ export default function ChristmasPage() {
     <>
       <Hero
         eyebrow={`Vianoce · ${christmasOffer.dateLabel}`}
-        image={images.dining}
-        imageAlt="Jedáleň s veľkým stolom a červenými kockovanými záclonami"
+        image={christmasOffer.image}
+        imageAlt={christmasOffer.imageAlt}
+        imageCredit={christmasOffer.imageCredit}
         title="Vianoce na chate"
         subtitle="Sviatky pri jednom veľkom stole, zimné výlety cez deň a večer v saune alebo v horúcej kadi. Pri pobyte od 3 nocí máte wellness v cene."
         actions={[

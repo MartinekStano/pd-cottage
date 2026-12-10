@@ -175,7 +175,7 @@ export const sitemapPages = [
           path: christmasOffer.path,
           changeFrequency: "weekly",
           priority: 0.85,
-          images: [images.dining],
+          images: [christmasOffer.image],
         },
         {
           path: silvesterOffer.path,

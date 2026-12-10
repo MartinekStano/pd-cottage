@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CTASection } from "@/components/cta-section";
-import { Hero } from "@/components/hero";
 import { HolidayEvents } from "@/components/holiday-events";
 import { PriceCard } from "@/components/price-card";
 import { SectionHeader } from "@/components/section-header";
+import { SilvesterHero } from "@/components/silvester-hero";
 import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
 import { images, pageMetadata, site } from "@/lib/site-data";
 
@@ -53,11 +53,10 @@ export default function SilvesterPage() {
 
   return (
     <>
-      <Hero
+      <SilvesterHero
         eyebrow={`Silvester · ${silvesterOffer.dateLabel}`}
-        image={images.saunaTub}
-        imageAlt="Sauna a vonkajšia kúpacia kaďa vo dvore Pallovho Dvora"
         title="Silvester v Pallovom Dvore"
+        year="2027"
         subtitle="Tri noci na chate v Lutišiach s vlastnou saunou a horúcou kaďou vo dvore. Rok ukončíte v pokoji so svojimi ľuďmi, bez rezervácií v reštaurácii a bez cestovania domov."
         actions={[
           { label: "Rezervovať Silvester", href: site.ctaHref },

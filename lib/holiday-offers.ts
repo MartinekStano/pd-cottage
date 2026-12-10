@@ -61,6 +61,15 @@ export const christmasOffer = {
   path: "/vianoce",
   label: "Vianoce 2026",
   dateLabel: "19. – 30. 12. 2026",
+  // Zimná fotka z okolia (Wikimedia Commons, evidencia v public/images/attractions/credits.md).
+  image: "/images/attractions/oscadnica-zima.jpg",
+  imageAlt: "Drevená kaplnka v Oščadnici pod snehom so zasneženými kopcami Kysúc",
+  imageCredit: {
+    label: "Zimná Oščadnica – foto Pudelek",
+    sourceHref: "https://commons.wikimedia.org/wiki/File:O%C5%A1%C4%8Dadnica,_Slovakia_-_chapel.JPG",
+    licenseLabel: "CC BY-SA 4.0",
+    licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
   conditions: [
     "Pobyt v termíne 19. – 30. 12. 2026 (odchod najneskôr 30. 12.)",
     "Minimálne 3 noci",

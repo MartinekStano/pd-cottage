@@ -12,8 +12,8 @@ const offers = [
     title: "Vianoce na chate",
     text: "Pri pobyte od 3 nocí máte saunu a vonkajšiu kaďu v cene. Jedna jednotka od 159 € za noc.",
     cta: "Vianočná ponuka",
-    image: images.dining,
-    alt: "Jedáleň s veľkým stolom a červenými kockovanými záclonami",
+    image: christmasOffer.image,
+    alt: christmasOffer.imageAlt,
   },
   {
     href: silvesterOffer.path,
