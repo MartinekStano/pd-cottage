@@ -1,3 +1,4 @@
+import { plural } from "@/lib/plural";
 import { site } from "@/lib/site-data";
 import { SectionHeader } from "./section-header";
 
@@ -17,8 +18,10 @@ export function BookingReviewSection() {
               <span className="mt-1 block text-xs text-white/75">z 10</span>
             </div>
             <p className="text-sm leading-6 text-[var(--muted)]">
-              Skutočne výnimočné<br />
-              <span className="font-semibold text-[var(--text)]">{site.bookingRating.reviewCount} hodnotenia</span>
+              {site.bookingRating.label}<br />
+              <span className="font-semibold text-[var(--text)]">
+                {plural(site.bookingRating.reviewCount, "hodnotenie", "hodnotenia", "hodnotení")}
+              </span>
             </p>
           </div>
         </div>

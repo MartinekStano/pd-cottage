@@ -16,9 +16,10 @@ export const site = {
   ctaHref: "/kontakt#formular",
   bookingUrl: "https://www.booking.com/hotel/sk/pallov-dvor.sk.html",
   bookingRating: {
-    value: "9,5",
-    numericValue: 9.5,
-    reviewCount: 2,
+    value: "8,7",
+    numericValue: 8.7,
+    label: "Vynikajúce",
+    reviewCount: 3,
   },
   url: siteUrl,
 };
@@ -26,8 +27,8 @@ export const site = {
 export const contact = {
   phone: "0904 955 600",
   phoneHref: "tel:+421904955600",
-  email: "martinmatostano@gmail.com",
-  emailHref: "mailto:martinmatostano@gmail.com",
+  email: "oddych@pallovdvor.sk",
+  emailHref: "mailto:oddych@pallovdvor.sk",
   address: "Lutiše Adamovci 373",
   parking: "4 parkovacie miesta priamo pri objekte",
   mapsHref:

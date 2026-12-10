@@ -86,7 +86,7 @@ Globálne dáta drž centralizovane, napríklad v `lib/site-data.ts` alebo podob
 Kontaktné údaje:
 
 - Telefón: `0904 955 600`
-- E-mail: `martinmatostano@gmail.com`
+- E-mail: `oddych@pallovdvor.sk`
 - Adresa: `Lutiše Adamovci 373`
 
 ## Fotografie
