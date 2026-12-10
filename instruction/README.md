@@ -39,7 +39,7 @@ SEO komunikácia má prirodzene cieliť hlavne na lokálne dopyty ako `chata Lut
 
 Primárny cieľ webu je dostať návštevníka k akcii `Overiť dostupnosť termínu`.
 
-Stránka Atrakcie je rozdelená na letnú a zimnú časť. V jej navigačnom podmenu je aj stránka `Aktuálne udalosti`, ktorá momentálne pokrýva november 2026 (zostávajúci program a prebiehajúce výstavy, overené 5. novembra). Keďže ide o časovo citlivý obsah, údaje sa musia pred každým novým obdobím znovu overiť na oficiálnych stránkach organizátorov.
+Stránka Atrakcie je rozdelená na letnú a zimnú časť. V jej navigačnom podmenu je aj stránka `Aktuálne udalosti`, ktorá momentálne pokrýva december 2026 a sviatky do 5. januára 2027 (zostávajúci program a prebiehajúce výstavy, overené 10. decembra). Keďže ide o časovo citlivý obsah, údaje sa musia pred každým novým obdobím znovu overiť na oficiálnych stránkach organizátorov.
 
 
 ## Pred implementáciou ešte potvrdiť
