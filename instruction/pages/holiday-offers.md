@@ -29,6 +29,17 @@ Spoločné podmienky:
 
 Noci 19. – 22. 12. a 2. 1. sa účtujú podľa bežného zimného cenníka (jednotka 159 € / 189 €, celý objekt 319 € / 379 €).
 
+### Ako je zľava zvýraznená
+
+Aby bolo na prvý pohľad jasné, že ide o zľavu, každá akciová cena má:
+
+- červenú nálepku so zľavou v percentách, zaokrúhlenú nadol, aby nesľubovala viac (Vianoce „až −18 %“ = 269 € → 219 €, Silvester „−13 %“);
+- bežnú cenu s textom „Bežne“, preškrtnutú červenou čiarou;
+- väčšiu akciovú cenu (na tmavom pozadí zlatou);
+- zlatý pás s úsporou: Vianoce „Ušetríte až 50 € za každú noc“ a pri 3 nociach 23. – 26. 12. 90 € za jednotku a 180 € za celý objekt; Silvester „Ušetríte 180 €“ (jednotka) a „Ušetríte 360 €“ (celý objekt) za 3 noci.
+
+Percentá aj sumy sa počítajú z `holidayPrices` (`discountLabel`, `maxSavingPerNight`, `exampleSaving`, `saving` v `lib/holiday-offers.ts`). Akciový box Vianoc je v `app/vianoce/page.tsx`, karty Silvestra v `components/promo-price-card.tsx` (na `/silvester` aj v cenníku).
+
 ## Čo kampaň zapína
 
 Prepínač `holidaySeason.enabled` v `lib/holiday-offers.ts` naraz ovláda:

@@ -33,6 +33,11 @@ export function eur(amount: number) {
   return `${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} €`;
 }
 
+// "−18 %": discount rounded down, so the label never promises more than the real saving.
+function discountLabel(regular: number, promo: number) {
+  return `\u2212${Math.floor(((regular - promo) / regular) * 100)}\u00a0%`;
+}
+
 const christmas = holidayPrices.christmas;
 const silvester = holidayPrices.silvester;
 const silvesterNights = 3;
@@ -60,6 +65,7 @@ export type HolidayPackage = {
   capacity: string;
   regular: string;
   promo: string;
+  saving: string;
   perNight: string;
 };
 
@@ -72,12 +78,14 @@ export const silvesterOffer = {
   departure: "sobota 2. 1. do 11:00",
   regularPerNight: eur(silvester.regular),
   promoPerNight: eur(silvester.promo),
+  discountLabel: discountLabel(silvester.regular, silvester.promo),
   packages: [
     {
       title: "Jedna jednotka",
       capacity: "ML alebo PS, až 8 hostí",
       regular: eur(silvester.regular * silvesterNights),
       promo: eur(silvester.promo * silvesterNights),
+      saving: eur((silvester.regular - silvester.promo) * silvesterNights),
       perNight: `${eur(silvester.promo)} / noc namiesto ${eur(silvester.regular)}`,
     },
     {
@@ -85,6 +93,7 @@ export const silvesterOffer = {
       capacity: "Obe jednotky, až 16 hostí",
       regular: eur(wholeObject(silvester.regular) * silvesterNights),
       promo: eur(wholeObject(silvester.promo) * silvesterNights),
+      saving: eur(wholeObject(silvester.regular - silvester.promo) * silvesterNights),
       perNight: `${eur(wholeObject(silvester.promo))} / noc namiesto ${eur(wholeObject(silvester.regular))}`,
     },
   ] satisfies HolidayPackage[],
@@ -113,6 +122,15 @@ export const christmasOffer = {
   // Word joiner after the dash: Chrome otherwise breaks the line after "–" even before a no-break space.
   regularRange: `${christmas.regularWeekday}\u00a0–\u2060\u00a0${eur(christmas.regularWeekend)}`,
   promoPerNight: eur(christmas.promo),
+  wholeObjectPromoPerNight: eur(wholeObject(christmas.promo)),
+  // Largest discount is on Friday and Saturday nights (269 € → 219 €).
+  discountLabel: `až ${discountLabel(christmas.regularWeekend, christmas.promo)}`,
+  maxSavingPerNight: eur(christmas.regularWeekend - christmas.promo),
+  // 23. – 26. 12. 2026 = Wed, Thu, Fri nights: 2 weekday + 1 weekend night.
+  exampleSaving: {
+    unit: eur(christmas.regularWeekday * 2 + christmas.regularWeekend - christmas.promo * 3),
+    wholeObject: eur(wholeObject(christmas.regularWeekday * 2 + christmas.regularWeekend - christmas.promo * 3)),
+  },
   conditions: [
     `Akciová cena platí na noci ${christmas.nights} 2026`,
     "Minimálne 3 noci",

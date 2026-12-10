@@ -82,11 +82,13 @@ export default function SilvesterPage() {
               <PromoPriceCard
                 capacity={item.capacity}
                 detail={item.perNight}
+                discount={silvesterOffer.discountLabel}
                 highlighted={index === 1}
                 key={item.title}
                 note="za 3 noci spolu"
                 promo={item.promo}
                 regular={item.regular}
+                saving={item.saving}
                 title={item.title}
               />
             ))}

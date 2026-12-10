@@ -56,21 +56,37 @@ export default function ChristmasPage() {
               title={`${christmasOffer.promoPerNight} za noc namiesto ${christmasOffer.regularRange}`}
               text="Akciová cena za jednu jednotku a noc pri priamej rezervácii platí každú noc, cez týždeň aj cez víkend. Celý objekt má dvojnásobnú cenu."
             />
-            <div className="mt-8 rounded-lg border border-[var(--accent)] bg-[var(--dark)] p-6 text-white shadow-sm" data-animate>
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gold)]">
-                <SnowflakeIcon className="h-4 w-4" />
-                Akciová cena
+            <div className="mt-8 rounded-lg border-2 border-[var(--gold)] bg-[var(--dark)] p-6 text-white shadow-lg sm:p-8" data-animate>
+              <div className="flex items-start justify-between gap-4">
+                <p className="flex items-center gap-2 pt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gold)]">
+                  <SnowflakeIcon className="h-4 w-4" />
+                  Vianočná akcia
+                </p>
+                <p className="promo-sticker shrink-0 rounded-full bg-[var(--clay)] px-4 py-2 text-base font-bold text-white shadow-md">
+                  <span className="sr-only">Zľava </span>
+                  {christmasOffer.discountLabel}
+                </p>
+              </div>
+              <p className="mt-5 text-lg text-white/75">
+                Bežne{" "}
+                <s className="decoration-[#e07a5f] decoration-2">{christmasOffer.regularRange} / noc</s>
               </p>
-              <p className="mt-3 text-base text-white/60">
-                <span className="sr-only">Bežná cena </span>
-                <s>{christmasOffer.regularRange} / noc</s>
-              </p>
-              <p className="font-serif text-4xl leading-tight">
+              <p className="font-serif text-5xl leading-tight text-[var(--gold)] sm:text-6xl">
                 <span className="sr-only">Akciová cena </span>
-                {christmasOffer.promoPerNight} / noc
+                {christmasOffer.promoPerNight}
+                <span className="text-2xl text-white/90 sm:text-3xl"> / noc</span>
               </p>
-              <p className="mt-1 text-sm text-white/76">za jednu jednotku, do 8 hostí</p>
-              <ul className="mt-5 grid gap-2 border-t border-white/15 pt-5 text-sm">
+              <p className="mt-1 text-sm text-white/76">
+                za jednu jednotku do 8 hostí, celý objekt {christmasOffer.wholeObjectPromoPerNight} / noc
+              </p>
+              <div className="mt-5 rounded-md bg-[var(--gold)] px-4 py-3 text-[var(--dark)]">
+                <p className="font-semibold">Ušetríte až {christmasOffer.maxSavingPerNight} za každú noc</p>
+                <p className="mt-0.5 text-sm">
+                  Pri 3 nociach 23. – 26. 12. je to {christmasOffer.exampleSaving.unit} za jednotku a{" "}
+                  {christmasOffer.exampleSaving.wholeObject} za celý objekt.
+                </p>
+              </div>
+              <ul className="mt-5 grid gap-2 text-sm">
                 {christmasOffer.conditions.map((item) => (
                   <li className="flex gap-2" key={item}>
                     <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--gold)]" />

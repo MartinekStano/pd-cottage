@@ -386,6 +386,11 @@ summary::-webkit-details-marker {
     linear-gradient(160deg, #102019 0%, #17291f 50%, #1d1a1a 100%);
 }
 
+/* Slightly tilted discount sticker on promo prices. */
+.promo-sticker {
+  transform: rotate(-4deg);
+}
+
 .holiday-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(214, 178, 94, 0.55);
