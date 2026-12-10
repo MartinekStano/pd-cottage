@@ -99,6 +99,7 @@ export const silvesterOffer = {
   ] satisfies HolidayPackage[],
   included: [
     "Ubytovanie na 3 noci od 30. 12. do 2. 1.",
+    "Akciová cena iba pri priamej rezervácii u nás",
     "Sauna a vonkajšia kaďa so zľavou 20 %",
     "Parkovanie priamo pri chate a Wi-Fi",
   ],
@@ -126,30 +127,27 @@ export const christmasOffer = {
   // Largest discount is on Friday and Saturday nights (269 € → 219 €).
   discountLabel: `až ${discountLabel(christmas.regularWeekend, christmas.promo)}`,
   maxSavingPerNight: eur(christmas.regularWeekend - christmas.promo),
-  // 23. – 26. 12. 2026 = Wed, Thu, Fri nights: 2 weekday + 1 weekend night.
-  exampleSaving: {
-    unit: eur(christmas.regularWeekday * 2 + christmas.regularWeekend - christmas.promo * 3),
-    wholeObject: eur(wholeObject(christmas.regularWeekday * 2 + christmas.regularWeekend - christmas.promo * 3)),
-  },
+  maxSavingPerNightWholeObject: eur(wholeObject(christmas.regularWeekend - christmas.promo)),
   conditions: [
-    `Akciová cena platí na noci ${christmas.nights} 2026`,
+    `Každú noc ${christmas.nights} 2026, cez týždeň aj cez víkend`,
     "Minimálne 3 noci",
-    "Platí pre jednu jednotku aj celý objekt",
+    "Iba pri priamej rezervácii u nás",
   ],
   priceRows: [
     ["Jedna jednotka (do 8 hostí)", eur(christmas.regularWeekday), eur(christmas.regularWeekend), eur(christmas.promo)],
     ["Celý objekt (do 16 hostí)", eur(wholeObject(christmas.regularWeekday)), eur(wholeObject(christmas.regularWeekend)), eur(wholeObject(christmas.promo))],
   ],
+  // 23. – 26. 12. 2026 = Wed, Thu, Fri nights: 2 weekday + 1 weekend night.
   example: {
     title: "Príklad: 23. – 26. 12. (3 noci)",
     rows: [
       [
         "Jedna jednotka",
-        `${eur(christmas.promo * 3)} namiesto ${eur(christmas.regularWeekday * 2 + christmas.regularWeekend)}, s upratovaním ${eur(christmas.promo * 3 + 69)}`,
+        `${eur(christmas.promo * 3)} namiesto ${eur(christmas.regularWeekday * 2 + christmas.regularWeekend)}, ušetríte ${eur(christmas.regularWeekday * 2 + christmas.regularWeekend - christmas.promo * 3)}`,
       ],
       [
         "Celý objekt",
-        `${eur(wholeObject(christmas.promo) * 3)} namiesto ${eur(wholeObject(christmas.regularWeekday) * 2 + wholeObject(christmas.regularWeekend))}, s upratovaním ${eur(wholeObject(christmas.promo) * 3 + 129)}`,
+        `${eur(wholeObject(christmas.promo) * 3)} namiesto ${eur(wholeObject(christmas.regularWeekday) * 2 + wholeObject(christmas.regularWeekend))}, ušetríte ${eur(wholeObject(christmas.regularWeekday * 2 + christmas.regularWeekend - christmas.promo * 3))}`,
       ],
     ],
   },

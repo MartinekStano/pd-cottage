@@ -72,12 +72,8 @@ export default function SilvesterPage() {
 
       <section className="section-pad scroll-mt-28" id="balik">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="Silvestrovská akcia"
-            title={`${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}`}
-            text="Akciová cena za jednu jednotku a noc pri priamej rezervácii, celý objekt má dvojnásobnú cenu. Pobyt na Silvestra je na 3 noci, od 30. 12. do 2. 1."
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:items-start">
+          <SectionHeader eyebrow="Cenník" title="Ceny na Silvestra 2026" />
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:items-start">
             {silvesterOffer.packages.map((item, index) => (
               <PromoPriceCard
                 capacity={item.capacity}

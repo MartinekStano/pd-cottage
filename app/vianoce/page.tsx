@@ -49,14 +49,10 @@ export default function ChristmasPage() {
       />
 
       <section className="section-pad scroll-mt-28" id="ponuka">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:px-10">
-          <div>
-            <SectionHeader
-              eyebrow="Vianočná akcia"
-              title={`${christmasOffer.promoPerNight} za noc namiesto ${christmasOffer.regularRange}`}
-              text="Akciová cena za jednu jednotku a noc pri priamej rezervácii platí každú noc, cez týždeň aj cez víkend. Celý objekt má dvojnásobnú cenu."
-            />
-            <div className="mt-8 rounded-lg border-2 border-[var(--gold)] bg-[var(--dark)] p-6 text-white shadow-lg sm:p-8" data-animate>
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+          <SectionHeader eyebrow="Cenník" title="Ceny na Vianoce 2026" />
+          <div className="mt-8 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+            <div className="rounded-lg border-2 border-[var(--gold)] bg-[var(--dark)] p-6 text-white shadow-lg sm:p-8" data-animate>
               <div className="flex items-start justify-between gap-4">
                 <p className="flex items-center gap-2 pt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gold)]">
                   <SnowflakeIcon className="h-4 w-4" />
@@ -81,10 +77,7 @@ export default function ChristmasPage() {
               </p>
               <div className="mt-5 rounded-md bg-[var(--gold)] px-4 py-3 text-[var(--dark)]">
                 <p className="font-semibold">Ušetríte až {christmasOffer.maxSavingPerNight} za každú noc</p>
-                <p className="mt-0.5 text-sm">
-                  Pri 3 nociach 23. – 26. 12. je to {christmasOffer.exampleSaving.unit} za jednotku a{" "}
-                  {christmasOffer.exampleSaving.wholeObject} za celý objekt.
-                </p>
+                <p className="mt-0.5 text-sm">pri celom objekte až {christmasOffer.maxSavingPerNightWholeObject} za noc</p>
               </div>
               <ul className="mt-5 grid gap-2 text-sm">
                 {christmasOffer.conditions.map((item) => (
@@ -95,27 +88,27 @@ export default function ChristmasPage() {
                 ))}
               </ul>
             </div>
-          </div>
-          <div className="grid gap-6 lg:pt-2">
-            <ResponsiveTable
-              caption="Vianočné ceny ubytovania za noc a akciová cena"
-              headers={["Cena za noc", "Bežne Ne – Št", "Bežne Pi – So", "Akcia"]}
-              rows={christmasOffer.priceRows}
-            />
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm" data-animate>
-              <h3 className="font-serif text-2xl leading-tight">{christmasOffer.example.title}</h3>
-              <dl className="mt-4 grid gap-3 text-sm leading-6">
-                {christmasOffer.example.rows.map(([label, value]) => (
-                  <div className="flex flex-col justify-between gap-1 border-b border-[var(--border)] pb-3 last:border-0 last:pb-0 sm:flex-row sm:gap-4" key={label}>
-                    <dt className="font-semibold">{label}</dt>
-                    <dd className="text-[var(--muted)] sm:text-right">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 text-sm leading-6 text-[var(--muted)]">
-                Upratovanie 69 € za jednotku alebo 129 € za celý objekt. Vratná kaucia 200 € pri
-                príchode. Pri priamej rezervácii u nás platíte menej ako cez rezervačné portály.
-              </p>
+            <div className="grid gap-6">
+              <ResponsiveTable
+                caption="Vianočné ceny ubytovania za noc a akciová cena"
+                headers={["Cena za noc", "Bežne Ne – Št", "Bežne Pi – So", "Akcia"]}
+                rows={christmasOffer.priceRows}
+              />
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm" data-animate>
+                <h3 className="font-serif text-2xl leading-tight">{christmasOffer.example.title}</h3>
+                <dl className="mt-4 grid gap-3 text-sm leading-6">
+                  {christmasOffer.example.rows.map(([label, value]) => (
+                    <div className="flex flex-col justify-between gap-1 border-b border-[var(--border)] pb-3 last:border-0 last:pb-0 sm:flex-row sm:gap-4" key={label}>
+                      <dt className="font-semibold">{label}</dt>
+                      <dd className="text-[var(--muted)] sm:text-right">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 text-sm leading-6 text-[var(--muted)]">
+                  K cene sa pripočíta upratovanie 69 € za jednotku alebo 129 € za celý objekt. Vratná
+                  kaucia 200 € pri príchode.
+                </p>
+              </div>
             </div>
           </div>
         </div>

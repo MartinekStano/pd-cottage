@@ -36,9 +36,11 @@ Aby bolo na prvý pohľad jasné, že ide o zľavu, každá akciová cena má:
 - červenú nálepku so zľavou v percentách, zaokrúhlenú nadol, aby nesľubovala viac (Vianoce „až −18 %“ = 269 € → 219 €, Silvester „−13 %“);
 - bežnú cenu s textom „Bežne“, preškrtnutú červenou čiarou;
 - väčšiu akciovú cenu (na tmavom pozadí zlatou);
-- zlatý pás s úsporou: Vianoce „Ušetríte až 50 € za každú noc“ a pri 3 nociach 23. – 26. 12. 90 € za jednotku a 180 € za celý objekt; Silvester „Ušetríte 180 €“ (jednotka) a „Ušetríte 360 €“ (celý objekt) za 3 noci.
+- zlatý pás s úsporou: Vianoce „Ušetríte až 50 € za každú noc“ (celý objekt až 100 €); Silvester „Ušetríte 180 €“ (jednotka) a „Ušetríte 360 €“ (celý objekt) za 3 noci.
 
-Percentá aj sumy sa počítajú z `holidayPrices` (`discountLabel`, `maxSavingPerNight`, `exampleSaving`, `saving` v `lib/holiday-offers.ts`). Akciový box Vianoc je v `app/vianoce/page.tsx`, karty Silvestra v `components/promo-price-card.tsx` (na `/silvester` aj v cenníku).
+Cenová sekcia má krátky nadpis bez ceny („Ceny na Vianoce 2026“, „Ceny na Silvestra 2026“), aby sa cena neopakovala v nadpise, popise a boxe; prvé, čo hosť vidí, je akciová cena. Podmienky (ktoré noci, minimum 3 noci, iba pri priamej rezervácii) sú priamo v boxe, resp. v zozname „Čo je dobré vedieť“.
+
+Percentá aj sumy sa počítajú z `holidayPrices` (`discountLabel`, `maxSavingPerNight`, `maxSavingPerNightWholeObject`, `saving` v `lib/holiday-offers.ts`). Akciový box Vianoc je v `app/vianoce/page.tsx`, karty Silvestra v `components/promo-price-card.tsx` (na `/silvester` aj v cenníku).
 
 ## Čo kampaň zapína
 
@@ -85,9 +87,9 @@ Obsah stránky: hero s nočnou oblohou, akciové karty s preškrtnutou bežnou c
 | Akcia | 219 € za noc a jednotku namiesto 239 € (Ne – Št) / 269 € (Pi – So); celý objekt 438 € namiesto 478 € / 538 € |
 | Podmienka | minimálne 3 noci, jedna jednotka aj celý objekt |
 | Sauna a kaďa | so zľavou 20 % |
-| Príklad 23. – 26. 12. (st, št, pi) | jednotka 657 € namiesto 747 €, s upratovaním 726 €; celý objekt 1 314 € namiesto 1 494 €, s upratovaním 1 443 € |
+| Príklad 23. – 26. 12. (st, št, pi) | jednotka 657 € namiesto 747 € (ušetríte 90 €); celý objekt 1 314 € namiesto 1 494 € (ušetríte 180 €); k tomu upratovanie 69 € / 129 € |
 
-Obsah stránky: hero s vianočným stromčekom, akciová cena s podmienkami, tabuľka bežných a akciových cien, výpočet príkladu, tabuľka wellness so zľavou, overené podujatia (viaNOCný beh v Krásne, otvorenie Veľkej Rače s kapustnicou 25. 12., Štefanský výstup na Vreteň, Vychylovka, Vianočná Žilina, ľadové mestečko v Čadci), karta so Silvestrom a CTA.
+Obsah stránky: hero s vianočným stromčekom, sekcia „Ceny na Vianoce 2026“ (akciový box s podmienkami, tabuľka bežných a akciových cien, výpočet príkladu), tabuľka wellness so zľavou, overené podujatia (viaNOCný beh v Krásne, otvorenie Veľkej Rače s kapustnicou 25. 12., Štefanský výstup na Vreteň, Vychylovka, Vianočná Žilina, ľadové mestečko v Čadci), karta so Silvestrom a CTA.
 
 ## Dostupnosť
 
