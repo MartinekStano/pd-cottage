@@ -9,7 +9,7 @@ import { HolidayOffersSection } from "@/components/holiday-offers-section";
 import { PhotoSection } from "@/components/photo-section";
 import { SectionHeader } from "@/components/section-header";
 import { UnitOverview } from "@/components/unit-overview";
-import { holidaySeason } from "@/lib/holiday-offers";
+import { isHolidayThemeActive } from "@/lib/holiday-offers";
 import { images, pageMetadata, site } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,11 +19,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Home() {
+  const holidayTheme = isHolidayThemeActive();
+
   return (
     <>
       <Hero
-        home eyebrow={holidaySeason.enabled ? "Lutiše · Vianoce a Silvester 2026" : "Lutiše · Váš spoločný čas"}
-        imageBadge={holidaySeason.enabled ? "Krásne Vianoce z Pallovho Dvora" : undefined}
+        home eyebrow={holidayTheme ? "Lutiše · Vianoce a Silvester 2026" : "Lutiše · Váš spoločný čas"}
+        imageBadge={holidayTheme ? "Krásne sviatky z Pallovho Dvora" : undefined}
         image={images.hero} imageAlt="Chata Pallov Dvor so súkromným dvorom v Lutišiach"
         title="Pallov Dvor"
         subtitle="Zostaňte o chvíľu dlhšie. Pri spoločných raňajkách, v teple sauny alebo len tak spolu. Vaše pokojné miesto v Lutišiach."

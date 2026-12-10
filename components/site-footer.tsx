@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact, navItems, site } from "@/lib/site-data";
+import { contact, getNavItems, site } from "@/lib/site-data";
 import { CTAButton } from "./cta-button";
 
 export function SiteFooter() {
@@ -32,7 +32,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-semibold uppercase text-white/58">Navigácia</p>
           <nav className="mt-4 grid gap-2" aria-label="Navigácia v pätičke">
-            {navItems.map((item) => (
+            {getNavItems().map((item) => (
               <div className="grid gap-2" key={item.href}>
                 <Link
                   className="text-sm text-white/72 transition hover:text-white"

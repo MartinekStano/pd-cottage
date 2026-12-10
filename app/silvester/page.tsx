@@ -8,16 +8,15 @@ import { ResponsiveTable } from "@/components/responsive-table";
 import { SectionHeader } from "@/components/section-header";
 import {
   christmasOffer,
-  holidaySeason,
   holidayWellness,
+  isOfferActive,
   silvesterOffer,
 } from "@/lib/holiday-offers";
 import { images, pageMetadata, site } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Silvester 2026 na chate v Lutišiach",
-  description:
-    "Silvestrovský pobyt v Pallovom Dvore od 30. 12. 2026 do 2. 1. 2027 za akciovú cenu 399 € za noc a jednotku namiesto 459 €. Jedna jednotka pre 8 hostí 1 197 € za 3 noci, celá chata pre 16 hostí 2 394 €.",
+  description: `Silvestrovský pobyt v Pallovom Dvore ${silvesterOffer.dateLabel} za akciovú cenu ${silvesterOffer.promoPerNight} za noc a jednotku namiesto ${silvesterOffer.regularPerNight}. Jedna jednotka pre 8 hostí ${silvesterOffer.packages[0].promo} za 3 noci, celá chata pre 16 hostí ${silvesterOffer.packages[1].promo}.`,
   path: silvesterOffer.path,
   image: images.hero,
   keywords: [
@@ -53,7 +52,7 @@ const program = [
 ];
 
 export default function SilvesterPage() {
-  if (!holidaySeason.enabled) {
+  if (!isOfferActive(silvesterOffer)) {
     notFound();
   }
 
@@ -168,7 +167,7 @@ export default function SilvesterPage() {
       <CTASection
         title="Zarezervujte si Silvester na chate"
         text="Napíšte nám, koľko vás príde a či chcete celú chatu alebo jednu jednotku. Dostupnosť potvrdíme čo najskôr."
-        secondary={{ label: "Vianočná akcia", href: christmasOffer.path }}
+        secondary={isOfferActive(christmasOffer) ? { label: "Vianočná akcia", href: christmasOffer.path } : undefined}
       />
     </>
   );

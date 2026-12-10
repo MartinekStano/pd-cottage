@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navItems, site } from "@/lib/site-data";
+import { getNavItems, site } from "@/lib/site-data";
 import { CTAButton } from "./cta-button";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
@@ -13,6 +13,8 @@ const desktopLinkFeatured =
   "border border-[var(--clay)] bg-[var(--clay)] px-4 text-white shadow-sm hover:border-[var(--accent)] hover:bg-[var(--accent)]";
 
 export function SiteHeader() {
+  const navItems = getNavItems();
+
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl">
       <div className="mx-auto flex min-h-28 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:min-h-32 sm:px-8 lg:px-10">
@@ -80,7 +82,7 @@ export function SiteHeader() {
           <CTAButton href={site.ctaHref}>{site.headerCta}</CTAButton>
         </div>
 
-        <MobileMenu />
+        <MobileMenu items={navItems} />
       </div>
     </header>
   );

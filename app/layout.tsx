@@ -4,7 +4,7 @@ import { HolidayBar } from "@/components/holiday-bar";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { holidaySeason } from "@/lib/holiday-offers";
+import { isHolidayThemeActive } from "@/lib/holiday-offers";
 import { metadataBase, site, structuredData } from "@/lib/site-data";
 import "./globals.css";
 
@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Re-render every page at most once an hour, so the holiday campaign switches on and off
+// by date without a new deploy (see lib/holiday-offers.ts). Must be a literal number.
+export const revalidate = 3600;
+
 const structuredDataScript = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 
 export default function RootLayout({
@@ -36,7 +40,7 @@ export default function RootLayout({
       lang="sk"
       className="h-full scroll-smooth"
       data-scroll-behavior="smooth"
-      data-season={holidaySeason.enabled ? "christmas" : undefined}
+      data-season={isHolidayThemeActive() ? "christmas" : undefined}
     >
       <body className="flex min-h-full flex-col">
         <script

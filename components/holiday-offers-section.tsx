@@ -1,38 +1,33 @@
 import Link from "next/link";
-import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
+import {
+  activeHolidayOffers,
+  christmasOffer,
+  holidayWellness,
+  silvesterOffer,
+} from "@/lib/holiday-offers";
 import { HolidayBackdrop, type HolidayVariant } from "./holiday-art";
 import { SnowflakeIcon } from "./holiday-bar";
 import { Snowfall } from "./snowfall";
 
-const offers: {
-  href: string;
-  variant: HolidayVariant;
-  eyebrow: string;
-  title: string;
-  text: string;
-  cta: string;
-}[] = [
-  {
-    href: christmasOffer.path,
-    variant: "christmas",
-    eyebrow: `Vianoce · ${christmasOffer.dateLabel}`,
-    title: "Vianoce na chate",
-    text: `${christmasOffer.promoPerNight} za noc namiesto ${christmasOffer.regularRange} na noci 23. – 29. 12. Sauna a kaďa o 20 % lacnejšie.`,
-    cta: "Vianočná akcia",
-  },
-  {
-    href: silvesterOffer.path,
-    variant: "silvester",
-    eyebrow: `Silvester · ${silvesterOffer.dateLabel}`,
-    title: "Silvester v Pallovom Dvore",
-    text: `${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}. Jedna jednotka ${silvesterOffer.packages[0].promo} za 3 noci, celá chata ${silvesterOffer.packages[1].promo}.`,
-    cta: "Silvestrovská akcia",
-  },
-];
+const teaserText: Record<HolidayVariant, string> = {
+  christmas: `${christmasOffer.promoPerNight} za noc namiesto ${christmasOffer.regularRange} na ${christmasOffer.nightsLabel}. Sauna a kaďa o ${holidayWellness.discount} lacnejšie.`,
+  silvester: `${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}. Jedna jednotka ${silvesterOffer.packages[0].promo} za 3 noci, celá chata ${silvesterOffer.packages[1].promo}.`,
+};
+
+const teaserTitle: Record<HolidayVariant, string> = {
+  christmas: "Vianoce na chate",
+  silvester: "Silvester v Pallovom Dvore",
+};
+
+const teaserCta: Record<HolidayVariant, string> = {
+  christmas: "Vianočná akcia",
+  silvester: "Silvestrovská akcia",
+};
 
 // Home page teaser for the Christmas and New Year's Eve offers (only during the holiday season).
 export function HolidayOffersSection() {
-  if (!holidaySeason.enabled) {
+  const offers = activeHolidayOffers();
+  if (offers.length === 0) {
     return null;
   }
 
@@ -47,31 +42,31 @@ export function HolidayOffersSection() {
               Sviatočné akcie
             </p>
             <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">
-              Vianoce a Silvester na chate
+              {offers.map((offer) => offer.shortLabel).join(" a ")} na chate
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-white/75">
             Pri priamej rezervácii u nás platíte menej ako cez rezervačné portály.
           </p>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className={`mt-8 grid gap-5 ${offers.length > 1 ? "md:grid-cols-2" : ""}`}>
           {offers.map((offer) => (
             <Link
-              className="group grid overflow-hidden rounded-lg bg-[var(--surface)] text-[var(--text)] shadow-lg transition duration-300 pressable hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] sm:grid-cols-[0.8fr_1.2fr]"
-              href={offer.href}
-              key={offer.href}
+              className={`group grid overflow-hidden rounded-lg bg-[var(--surface)] text-[var(--text)] shadow-lg transition duration-300 pressable hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] sm:grid-cols-[0.8fr_1.2fr] ${offers.length > 1 ? "md:grid-cols-1 lg:grid-cols-[0.8fr_1.2fr]" : ""}`}
+              href={offer.path}
+              key={offer.path}
             >
               <div className="relative isolate aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-56">
                 <HolidayBackdrop compact variant={offer.variant} />
               </div>
               <div className="flex flex-col p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-                  {offer.eyebrow}
+                  {offer.shortLabel} · {offer.dateLabel}
                 </p>
-                <h3 className="mt-3 font-serif text-2xl leading-tight">{offer.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{offer.text}</p>
+                <h3 className="mt-3 font-serif text-2xl leading-tight">{teaserTitle[offer.variant]}</h3>
+                <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{teaserText[offer.variant]}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]">
-                  {offer.cta}
+                  {teaserCta[offer.variant]}
                   <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span>
                 </span>
               </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { holidaySeason } from "@/lib/holiday-offers";
+import { isHolidayThemeActive } from "@/lib/holiday-offers";
 import { CTAButton } from "./cta-button";
 import { SnowflakeIcon } from "./holiday-bar";
 import { Snowfall } from "./snowfall";
@@ -21,6 +21,10 @@ type ImageCredit = {
 // Each value fits the tallest hero content at that width (measured 10. 12. 2026: Atrakcie on a
 // 360 px phone 688 px, 502 px from 640 px, 527 px from 1024 px). Raise it if a longer title is added.
 export const subpageHeroHeight = "min-h-[43rem] sm:min-h-[32rem] lg:min-h-[33.5rem]";
+
+// On phones the content starts at the top, so short heroes keep their buttons above the fold
+// (the spare height stays below them); from 640 px it is vertically centred.
+export const subpageHeroAlign = "items-start sm:items-center";
 
 type HeroProps = {
   eyebrow?: string;
@@ -45,7 +49,7 @@ export function Hero({
   home = false,
   imageBadge = "Dve jednotky. Jeden Pallov Dvor.",
 }: HeroProps) {
-  const snow = holidaySeason.enabled;
+  const snow = isHolidayThemeActive();
 
   if (home) {
     return (
@@ -118,7 +122,7 @@ export function Hero({
           </a>
         </p>
       ) : null}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-5 py-16 sm:px-8 lg:px-10">
+      <div className={`relative z-10 mx-auto flex w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-10 ${subpageHeroAlign}`}>
         <div className="hero-copy max-w-3xl text-white">
           {eyebrow ? (
             <p className="mb-5 text-sm font-semibold uppercase text-white/78">

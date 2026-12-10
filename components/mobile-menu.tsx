@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { NavLink } from "./nav-link";
-import { navItems, site } from "@/lib/site-data";
+import { site, type NavItem } from "@/lib/site-data";
 import { easeOut, prefersReducedMotion } from "@/lib/motion";
 import { CTAButton } from "./cta-button";
 
@@ -11,7 +11,8 @@ const mobileLinkPlain = "text-[var(--text)] hover:bg-[var(--bg)] active:bg-[var(
 const mobileLinkFeatured =
   "border border-[var(--clay)] bg-[var(--clay)] text-white shadow-sm hover:border-[var(--accent)] hover:bg-[var(--accent)] active:bg-[var(--accent)]";
 
-export function MobileMenu() {
+// Items come from the server (getNavItems), so the holiday item follows the server date.
+export function MobileMenu({ items }: { items: NavItem[] }) {
   const panel = useRef<HTMLDivElement>(null);
 
   function closeMenu(event: React.MouseEvent<HTMLAnchorElement>) {
@@ -42,7 +43,7 @@ export function MobileMenu() {
         ref={panel}
       >
         <nav className="grid gap-1" aria-label="Mobilná navigácia">
-          {navItems.map((item) =>
+          {items.map((item) =>
             item.children?.length ? (
               <div className="grid gap-1" key={item.href}>
                 <NavLink

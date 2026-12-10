@@ -59,7 +59,7 @@ Prenájom celého objektu je vhodný pre väčšie skupiny hostí, rodiny alebo 
 - Mimo sezóny: minimálne 2 noci
 - Leto, sviatky a prázdniny: minimálne 3 noci
 - Sezóna: minimálne 3 noci
-- Vianoce (noci 23. – 29. 12.) a Silvester (30. 12. – 2. 1.): minimálne 3 noci
+- Vianoce (noci 23. – 29. 12.) a Silvester (noci 30. 12. – 1. 1.): minimálne 3 noci
 
 ## Wellness príplatky
 
@@ -102,14 +102,14 @@ Silvestrovský pobyt
 
 Text:
 
-Na Silvestra prenajímame chatu na 3 noci (30. 12. 2026 – 2. 1. 2027), jednu jednotku aj celý objekt. Bežná cena je 459 € za noc a jednotku.
+Na Silvestra prenajímame jednu jednotku aj celý objekt na 3 noci (noci 30. 12. – 1. 1., pobyt 30. 12. 2026 – 2. 1. 2027). Bežná cena je 459 € za noc a jednotku.
 
 Cenové karty (dáta v `lib/holiday-offers.ts`, `silvesterOffer`):
 
 - Silvester – jedna jednotka: 1 377 € / 3 noci, ML alebo PS, až 8 hostí
 - Silvester – celý objekt: 2 754 € / 3 noci, obe jednotky, až 16 hostí
 
-Počas sviatočnej sezóny sú karty akciové (`components/promo-price-card.tsx`): preškrtnutá bežná cena a akciová cena 1 197 € / 2 394 € za 3 noci, pod nimi odkaz na `/silvester`. Podrobnosti: `holiday-offers.md`.
+Kým trvá silvestrovská akcia (do 30. 12. 2026), sú karty akciové (`components/promo-price-card.tsx`): nálepka −13 %, preškrtnutá bežná cena, akciová cena 1 197 € / 2 394 € za 3 noci a úspora, pod nimi odkaz na `/silvester`. Od 1024 px sú karty pod sebou (v polovičnom stĺpci by sa cena nezmestila), od 640 px do 1023 px vedľa seba. Podrobnosti: `holiday-offers.md`.
 
 ## Dôležité informácie
 

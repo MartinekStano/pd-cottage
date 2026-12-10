@@ -1,6 +1,6 @@
 import { CTAButton } from "./cta-button";
 import { HolidayBackdrop, type HolidayVariant } from "./holiday-art";
-import { subpageHeroHeight } from "./hero";
+import { subpageHeroAlign, subpageHeroHeight } from "./hero";
 
 type HolidayHeroProps = {
   variant: HolidayVariant;
@@ -15,7 +15,7 @@ export function HolidayHero({ variant, eyebrow, title, subtitle, actions }: Holi
   return (
     <section className={`relative isolate flex overflow-hidden bg-[var(--dark)] ${subpageHeroHeight}`}>
       <HolidayBackdrop variant={variant} />
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-5 py-16 sm:px-8 lg:px-10">
+      <div className={`relative z-10 mx-auto flex w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-10 ${subpageHeroAlign}`}>
         <div className="hero-copy max-w-3xl text-white">
           <p className="mb-5 text-sm font-semibold uppercase text-[var(--gold)]">{eyebrow}</p>
           <h1 className="font-serif text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl">{title}</h1>

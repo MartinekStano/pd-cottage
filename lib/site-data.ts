@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
+import { basePrices, eur } from "@/lib/base-prices";
+import { activeHolidayOffers, holidayPrices } from "@/lib/holiday-offers";
 import { propertyImages, propertyPhotos } from "@/lib/photography";
 
 export const siteUrl = "https://www.pallovdvor.sk";
@@ -94,7 +95,7 @@ export type NavItem = {
   children?: NavItem[];
 };
 
-export const navItems: NavItem[] = [
+const navItemsBefore: NavItem[] = [
   { label: "Domov", href: "/" },
   { label: "O nás", href: "/o-nas" },
   {
@@ -106,19 +107,9 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Cenník", href: "/cennik" },
-  ...(holidaySeason.enabled
-    ? [
-        {
-          label: "Vianoce a Silvester",
-          href: christmasOffer.path,
-          featured: true,
-          children: [
-            { label: "Vianočný pobyt", href: christmasOffer.path },
-            { label: "Silvester 2026", href: silvesterOffer.path },
-          ],
-        },
-      ]
-    : []),
+];
+
+const navItemsAfter: NavItem[] = [
   {
     label: "Atrakcie",
     href: "/atrakcie",
@@ -129,6 +120,27 @@ export const navItems: NavItem[] = [
   },
   { label: "Kontakt", href: "/kontakt" },
 ];
+
+// Menu items. The holiday item is evaluated on every render, so it disappears on its own
+// once the offers end (see activeHolidayOffers in lib/holiday-offers.ts).
+export function getNavItems(): NavItem[] {
+  const offers = activeHolidayOffers();
+  const holidayItems: NavItem[] =
+    offers.length === 0
+      ? []
+      : offers.length === 1
+        ? [{ label: offers[0].label, href: offers[0].path, featured: true }]
+        : [
+            {
+              label: "Vianoce a Silvester",
+              href: offers[0].path,
+              featured: true,
+              children: offers.map((offer) => ({ label: offer.navLabel, href: offer.path })),
+            },
+          ];
+
+  return [...navItemsBefore, ...holidayItems, ...navItemsAfter];
+}
 
 export const images = {
   ...propertyImages,
@@ -144,7 +156,7 @@ type SitemapPage = {
   images: string[];
 };
 
-export const sitemapPages = [
+const sitemapPagesBefore = [
   {
     path: "/",
     changeFrequency: "weekly",
@@ -169,22 +181,9 @@ export const sitemapPages = [
     priority: 0.8,
     images: galleryImages.map((image) => image.src),
   },
-  ...(holidaySeason.enabled
-    ? ([
-        {
-          path: christmasOffer.path,
-          changeFrequency: "weekly",
-          priority: 0.85,
-          images: [images.hero],
-        },
-        {
-          path: silvesterOffer.path,
-          changeFrequency: "weekly",
-          priority: 0.85,
-          images: [images.hero],
-        },
-      ] satisfies SitemapPage[])
-    : []),
+] satisfies SitemapPage[];
+
+const sitemapPagesAfter = [
   {
     path: "/cennik",
     changeFrequency: "weekly",
@@ -227,6 +226,21 @@ export const sitemapPages = [
     images: [images.contactHero, images.contactExterior],
   },
 ] satisfies SitemapPage[];
+
+// Sitemap entries; the holiday pages are listed only while their offer is active.
+export function getSitemapPages(): SitemapPage[] {
+  const holidayPages = activeHolidayOffers().map(
+    (offer) =>
+      ({
+        path: offer.path,
+        changeFrequency: "weekly",
+        priority: 0.85,
+        images: [images.hero],
+      }) satisfies SitemapPage,
+  );
+
+  return [...sitemapPagesBefore, ...holidayPages, ...sitemapPagesAfter];
+}
 
 export const quickFacts = [
   {
@@ -355,27 +369,31 @@ export const priceCards = [
   },
 ];
 
+// Tables built from lib/base-prices.ts, the single source of the regular prices.
+const perNight = (amount: number) => `${eur(amount)} / noc`;
+const perDay = (amount: number) => `${eur(amount)} / deň`;
+
 export const unitPriceRows = [
-  ["Mimo sezóny (1. 10. – 30. 6.)", "159 € / noc", "189 € / noc"],
-  ["Sezóna (1. 7. – 30. 9.)", "189 € / noc", "219 € / noc"],
+  ["Mimo sezóny (1. 10. – 30. 6.)", perNight(basePrices.offSeason.unitWeekday), perNight(basePrices.offSeason.unitWeekend)],
+  ["Sezóna (1. 7. – 30. 9.)", perNight(basePrices.season.unitWeekday), perNight(basePrices.season.unitWeekend)],
 ];
 
 export const wholeObjectPriceRows = [
-  ["Mimo sezóny (1. 10. – 30. 6.)", "319 € / noc", "379 € / noc"],
-  ["Sezóna (1. 7. – 30. 9.)", "379 € / noc", "439 € / noc"],
+  ["Mimo sezóny (1. 10. – 30. 6.)", perNight(basePrices.offSeason.wholeWeekday), perNight(basePrices.offSeason.wholeWeekend)],
+  ["Sezóna (1. 7. – 30. 9.)", perNight(basePrices.season.wholeWeekday), perNight(basePrices.season.wholeWeekend)],
 ];
 
 export const wellnessRows = [
-  ["Kaďa", "30 € / deň"],
-  ["Sauna", "25 € / deň"],
-  ["Kaďa + sauna spolu", "45 € / deň"],
+  ["Kaďa", perDay(basePrices.wellness.tub)],
+  ["Sauna", perDay(basePrices.wellness.sauna)],
+  ["Kaďa + sauna spolu", perDay(basePrices.wellness.both)],
 ];
 
 export const minimumStay = [
   "Mimo sezóny: minimálne 2 noci",
   "Leto, sviatky a prázdniny: minimálne 3 noci",
   "Sezóna: minimálne 3 noci",
-  "Vianoce (noci 23. – 29. 12.) a Silvester (30. 12. – 2. 1.): minimálne 3 noci",
+  `Vianoce (noci ${holidayPrices.christmas.nights}) a Silvester (noci ${holidayPrices.silvester.nights}): minimálne 3 noci`,
 ];
 
 export const priceNotes = [
@@ -387,7 +405,7 @@ export const priceNotes = [
   "Sauna a vonkajšia kaďa sú účtované ako príplatok, ak nie je uvedené inak.",
   "Za záverečné upratovanie sa účtuje poplatok 69 € za jednu ubytovaciu jednotku alebo 129 € za celý objekt.",
   "Pri nástupe sa vyberá vratná kaucia 200 € za pobyt. Po odubytovaní sa vracia v prípade, že na objekte nevznikli žiadne škody.",
-  "Na Vianoce (noci 23. – 29. 12.) a Silvester (noci 30. 12. – 1. 1.) platia sviatočné ceny uvedené v cenníku.",
+  `Na Vianoce (noci ${holidayPrices.christmas.nights}) a Silvester (noci ${holidayPrices.silvester.nights}) platia sviatočné ceny uvedené v cenníku.`,
   "Presná cena bude potvrdená pri overení dostupnosti termínu.",
   "Odoslanie dopytu je nezáväzné.",
 ];

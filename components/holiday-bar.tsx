@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
+import { activeHolidayOffers, holidaySeason } from "@/lib/holiday-offers";
 
 export function SnowflakeIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -19,34 +19,39 @@ export function SnowflakeIcon({ className = "h-4 w-4" }: { className?: string })
   );
 }
 
-// Seasonal announcement bar above the header; shown only while the holiday season is on.
+// Seasonal announcement bar above the header; shown only while an offer can still be booked.
 export function HolidayBar() {
-  if (!holidaySeason.enabled) {
+  const offers = activeHolidayOffers();
+  if (offers.length === 0) {
     return null;
   }
+
+  const text = offers.length > 1 ? holidaySeason.barText : `${offers[0].label} v Pallovom Dvore`;
 
   return (
     <div className="holiday-bar text-white">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-2.5 text-center text-sm sm:px-8 lg:px-10">
         <p className="flex items-center gap-2 font-semibold">
           <SnowflakeIcon className="h-4 w-4 shrink-0 text-[var(--gold)]" />
-          {holidaySeason.barText}
+          {text}
         </p>
         <p className="hidden text-white/80 md:block">{holidaySeason.barDetail}</p>
         <p className="flex items-center gap-3">
-          <Link
-            className="font-semibold text-[var(--gold)] underline decoration-[color-mix(in_srgb,var(--gold)_50%,transparent)] underline-offset-4 transition hover:text-white"
-            href={christmasOffer.path}
-          >
-            Vianoce
-          </Link>
-          <span aria-hidden="true" className="text-white/40">·</span>
-          <Link
-            className="font-semibold text-[var(--gold)] underline decoration-[color-mix(in_srgb,var(--gold)_50%,transparent)] underline-offset-4 transition hover:text-white"
-            href={silvesterOffer.path}
-          >
-            Silvester
-          </Link>
+          {offers.map((offer, index) => (
+            <span className="flex items-center gap-3" key={offer.path}>
+              {index > 0 ? (
+                <span aria-hidden="true" className="text-white/40">
+                  ·
+                </span>
+              ) : null}
+              <Link
+                className="font-semibold text-[var(--gold)] underline decoration-[color-mix(in_srgb,var(--gold)_50%,transparent)] underline-offset-4 transition hover:text-white"
+                href={offer.path}
+              >
+                {offer.shortLabel}
+              </Link>
+            </span>
+          ))}
         </p>
       </div>
     </div>

@@ -131,4 +131,4 @@ Všetky podstránky (okrem úvodu) majú hero rovnako vysoké, aby obsah pod ní
 | 640 – 1023 px | 32rem = 512 px |
 | od 1024 px | 33,5rem = 536 px |
 
-Hodnoty zodpovedajú najvyššiemu obsahu hero pri danej šírke (namerané 10. 12. 2026: na mobile s 360 px `/atrakcie` 688 px, od 640 px 502 px, od 1024 px 527 px). Obsah je vo vnútri vertikálne vycentrovaný. Ak pribudne podstránka s dlhším nadpisom alebo textom v hero, over výšku na 360, 640 a 1024 px a konštantu podľa potreby zvýš, inak bude tá stránka vyššia ako ostatné.
+Hodnoty zodpovedajú najvyššiemu obsahu hero pri danej šírke (namerané 10. 12. 2026: na mobile s 360 px `/atrakcie` 688 px, od 640 px 502 px, od 1024 px 527 px). Na mobile (do 639 px) obsah začína hore (`subpageHeroAlign`), aby pri kratších stránkach tlačidlá ostali v prvom zobrazení a nezakryla ich spodná mobilná lišta; voľné miesto zostane pod nimi. Od 640 px je obsah vertikálne vycentrovaný. Ak pribudne podstránka s dlhším nadpisom alebo textom v hero, over výšku na 360, 640 a 1024 px a konštantu podľa potreby zvýš, inak bude tá stránka vyššia ako ostatné.

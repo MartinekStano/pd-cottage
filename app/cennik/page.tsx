@@ -8,9 +8,11 @@ import { ResponsiveTable } from "@/components/responsive-table";
 import { SectionHeader } from "@/components/section-header";
 import { PromoPriceCard } from "@/components/promo-price-card";
 import {
+  activeHolidayOffers,
   christmasOffer,
+  holidayPrices,
   holidayPriceRows,
-  holidaySeason,
+  holidayWellness,
   silvesterOffer,
 } from "@/lib/holiday-offers";
 import {
@@ -36,6 +38,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function PricingPage() {
+  const offers = activeHolidayOffers();
+  const christmasActive = offers.includes(christmasOffer);
+  const silvesterActive = offers.includes(silvesterOffer);
+
   return (
     <>
       <Hero
@@ -137,23 +143,35 @@ export default function PricingPage() {
             <SectionHeader
               eyebrow="Vianoce a Silvester"
               title="Sviatočné ceny"
-              text="Na noci 23. – 29. 12. a 30. 12. – 1. 1. platia sviatočné ceny. Celý objekt má dvojnásobnú cenu jednej jednotky. Minimálny pobyt sú 3 noci."
+              text={`Na noci ${holidayPrices.christmas.nights} a ${holidayPrices.silvester.nights} platia sviatočné ceny. Celý objekt má dvojnásobnú cenu jednej jednotky. Minimálny pobyt sú 3 noci.`}
             />
-            {holidaySeason.enabled ? (
+            {offers.length > 0 ? (
               <div className="mt-6 rounded-lg border border-[var(--accent)] bg-[var(--bg)] p-5 text-sm leading-6" data-animate>
                 <p className="font-semibold text-[var(--accent)]">Akcia pri priamej rezervácii</p>
                 <p className="mt-1 text-[var(--muted)]">
-                  Vianoce {christmasOffer.promoPerNight} za noc namiesto {christmasOffer.regularRange},
-                  Silvester {silvesterOffer.promoPerNight} za noc namiesto {silvesterOffer.regularPerNight}
-                  {" "}(za jednotku). Sauna a kaďa so zľavou 20 %.
+                  {[
+                    christmasActive
+                      ? `Vianoce ${christmasOffer.promoPerNight} za noc namiesto ${christmasOffer.regularRange}`
+                      : null,
+                    silvesterActive
+                      ? `Silvester ${silvesterOffer.promoPerNight} za noc namiesto ${silvesterOffer.regularPerNight}`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}{" "}
+                  (za jednotku). Sauna a kaďa so zľavou {holidayWellness.discount}.
                 </p>
                 <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
-                  <Link className="text-[var(--accent)] underline underline-offset-4" href={christmasOffer.path}>
-                    Vianočná akcia
-                  </Link>
-                  <Link className="text-[var(--accent)] underline underline-offset-4" href={silvesterOffer.path}>
-                    Silvestrovská akcia
-                  </Link>
+                  {christmasActive ? (
+                    <Link className="text-[var(--accent)] underline underline-offset-4" href={christmasOffer.path}>
+                      Vianočná akcia
+                    </Link>
+                  ) : null}
+                  {silvesterActive ? (
+                    <Link className="text-[var(--accent)] underline underline-offset-4" href={silvesterOffer.path}>
+                      Silvestrovská akcia
+                    </Link>
+                  ) : null}
                 </p>
               </div>
             ) : null}
@@ -209,11 +227,11 @@ export default function PricingPage() {
             <SectionHeader
               eyebrow="Vybrané termíny"
               title="Silvestrovský pobyt"
-              text={`Na Silvestra prenajímame chatu na 3 noci (${silvesterOffer.dateLabel}), jednu jednotku aj celý objekt. Bežná cena je ${silvesterOffer.regularPerNight} za noc a jednotku.`}
+              text={`Na Silvestra prenajímame jednu jednotku aj celý objekt na 3 noci (${silvesterOffer.nightsLabel}, pobyt ${silvesterOffer.dateLabel}). Bežná cena je ${silvesterOffer.regularPerNight} za noc a jednotku.`}
             />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
               {silvesterOffer.packages.map((item, index) =>
-                holidaySeason.enabled ? (
+                silvesterActive ? (
                   <PromoPriceCard
                     capacity={item.capacity}
                     discount={silvesterOffer.discountLabel}
@@ -236,7 +254,7 @@ export default function PricingPage() {
                 ),
               )}
             </div>
-            {holidaySeason.enabled ? (
+            {silvesterActive ? (
               <Link
                 className="mt-6 inline-block text-sm font-semibold text-[var(--accent)] underline underline-offset-8"
                 href={silvesterOffer.path}

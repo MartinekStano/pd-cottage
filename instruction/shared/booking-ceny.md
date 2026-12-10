@@ -37,8 +37,10 @@ Cena sa nastavuje na dátum noci. „Ne – Št“ sú noci začínajúce v nede
 | --- | ---: | ---: |
 | Mimo sezóny: 1. 10. – 30. 6. | 159 € | 189 € |
 | Sezóna: 1. 7. – 30. 9. | 189 € | 219 € |
+| **Vianoce: noci 23. – 29. 12. 2026** | **aspoň 239 €** | **aspoň 269 €** |
+| **Silvester: noci 30. 12. 2026 – 1. 1. 2027** | **aspoň 459 €** | **aspoň 459 €** |
 
-Nastaviť na celý otvorený kalendár. **September 2027 prepnúť na sezónne ceny** (dnes je za mimosezónne).
+Mimosezónne a sezónne ceny nastaviť na celý otvorený kalendár, **okrem sviatočných nocí 23. 12. – 1. 1.** Tie nastav až potom podľa posledných dvoch riadkov, inak by ich hromadná úprava prepísala na 159 € / 189 € a Booking by bol lacnejší ako web. Sviatočné ceny sú bežné ceny webu; web má navyše akciu (Vianoce 219 €, Silvester 399 € za noc) iba pri priamej rezervácii, takže na Bookingu môžu byť aj vyššie (s príplatkom). **September 2027 prepnúť na sezónne ceny** (dnes je za mimosezónne).
 
 ### 2. Minimálna dĺžka pobytu
 
@@ -46,12 +48,15 @@ Nastaviť na celý otvorený kalendár. **September 2027 prepnúť na sezónne c
 | --- | --- |
 | Mimo sezóny | 2 noci (už sedí) |
 | 1. 7. – 30. 9. | 3 noci |
-| Vianoce, sviatky a prázdniny | 3 noci, termíny treba určiť (pozri rozhodnutia) |
-| Silvester | 3 noci podľa balíka (dnes je 4) |
+| Vianoce: príchody 23. – 27. 12. 2026 (noci 23. – 29. 12.) | 3 noci (dnes je 2) |
+| Silvester: noci 30. 12. 2026 – 1. 1. 2027 | 3 noci, príchod 30. 12. (dnes je 4) |
+| Ostatné sviatky a prázdniny (Veľká noc, jarné prázdniny…) | 3 noci, termíny treba ešte určiť |
 
 ### 3. Silvester
 
-Web: celý objekt 1 390 € za 3 noci, sauna a kaďa v cene. Na Bookingu sa celý objekt skladá z dvoch jednotiek, teda **695 € za jednotku na 3 noci**, napríklad 231 € + 232 € + 232 €. Do popisu ponuky alebo správy hosťom doplniť, že sauna a kaďa sú na Silvester v cene.
+Pobyt 30. 12. 2026 – 2. 1. 2027 (3 noci), dá sa prenajať jedna jednotka aj celý objekt. Na webe je bežná cena 459 € za noc a jednotku (1 377 € za 3 noci), v akcii pri priamej rezervácii 399 € (1 197 €). Na Bookingu nastav **aspoň 459 € za noc a jednotku**, teda aspoň 1 377 € za jednotku na 3 noci, alebo viac s príplatkom. Celý objekt sú na Bookingu dve jednotky, teda aspoň 2 754 €.
+
+Sauna a kaďa **nie sú v cene**; zľava 20 % na wellness platí iba pri priamej rezervácii. Do popisu na Bookingu teda nič o wellness v cene nedopĺňaj.
 
 ### 4. Upratovanie, kaucia, wellness
 
@@ -69,8 +74,8 @@ Web: celý objekt 1 390 € za 3 noci, sauna a kaďa v cene. Na Bookingu sa cel�
 ## Rozhodnutia pred úpravou (pôvodný zoznam)
 
 1. **Rovnaké ceny ako na webe, alebo príplatok na Bookingu?** Booking si z každej rezervácie strháva províziu podľa zmluvy. Pri rovnakých cenách ostane z rezervácie cez Booking menej ako z priamej. V EÚ Booking od 14. 11. 2024 (Akt o digitálnych trhoch) nesmie vyžadovať rovnaké ceny na vlastnom webe, takže vyššia cena na Bookingu je povolená. Dnešný rozdiel je asi +40 %, čo je výrazne viac ako bežná provízia. Ak má Booking ostať drahší, treba zvoliť príplatok (napr. + 15 – 20 %) a prepočítať tabuľku vyššie.
-2. **Ktoré 3 noci tvoria silvestrovský balík?** Napríklad 29. 12. – 1. 1. alebo 30. 12. – 2. 1. Web dátumy neuvádza; po rozhodnutí ich doplníme aj na web.
-3. **Dá sa na Silvester prenajať len jedna jednotka?** Web ponúka balík len pre celý objekt. Booking nevie vynútiť rezerváciu oboch jednotiek naraz. Možnosti: Silvester na Bookingu uzavrieť a predávať ho iba priamo, alebo povoliť aj jednu jednotku za 695 € / 3 noci.
+2. **Ktoré 3 noci tvoria silvestrovský balík?** *Vyriešené 10. 12. 2026: 30. 12. – 2. 1.* Pôvodne web dátumy neuvádzal.
+3. **Dá sa na Silvester prenajať len jedna jednotka?** *Vyriešené 10. 12. 2026: áno, ceny sú v bode 3 vyššie.* Pôvodná otázka: web ponúkal balík len pre celý objekt a Booking nevie vynútiť rezerváciu oboch jednotiek naraz.
 4. **Ktoré sviatky a prázdniny majú minimum 3 noci?** Web ich nemenuje (Vianoce, Veľká noc, jarné prázdniny Žilinského kraja a podobne). Booking potrebuje konkrétne dátumy.
 5. **Upratovanie celého objektu:** web 129 €, Booking 138 € (2 × 69 €). Booking zľavu za celý objekt nevie nastaviť jednoducho. Možnosti: na webe uviesť 138 € (69 € za jednotku), alebo nechať 129 € ako výhodu priamej rezervácie.
 
