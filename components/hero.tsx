@@ -1,5 +1,8 @@
 import Image from "next/image";
+import { holidaySeason } from "@/lib/holiday-offers";
 import { CTAButton } from "./cta-button";
+import { SnowflakeIcon } from "./holiday-bar";
+import { Snowfall } from "./snowfall";
 
 type HeroAction = {
   label: string;
@@ -23,6 +26,7 @@ type HeroProps = {
   imageCredit?: ImageCredit;
   actions?: HeroAction[];
   home?: boolean;
+  imageBadge?: string;
 };
 
 export function Hero({
@@ -34,12 +38,18 @@ export function Hero({
   imageCredit,
   actions = [],
   home = false,
+  imageBadge = "Dve jednotky. Jeden Pallov Dvor.",
 }: HeroProps) {
+  const snow = holidaySeason.enabled;
+
   if (home) {
     return (
       <section className="bg-[var(--surface)]">
         <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-16 lg:py-20 lg:pl-12 lg:pr-10 xl:pl-20">
+          <div className="relative isolate flex flex-col justify-center overflow-hidden px-5 py-12 sm:px-8 sm:py-16 lg:py-20 lg:pl-12 lg:pr-10 xl:pl-20">
+            {snow ? (
+              <SnowflakeIcon className="pointer-events-none absolute -right-16 -top-16 -z-10 h-72 w-72 text-[var(--pine)] opacity-[0.06]" />
+            ) : null}
             <p className="text-xs font-semibold uppercase tracking-[0.16em] leading-6 text-[var(--accent)]">{eyebrow}</p>
             <h1 className="mt-6 font-serif text-6xl leading-[0.98] tracking-tight text-[var(--text)] sm:text-7xl xl:text-8xl">{title}</h1>
             <p className="mt-4 font-serif text-3xl leading-tight text-[var(--accent)] sm:text-4xl">Priestor byť spolu.</p>
@@ -53,7 +63,13 @@ export function Hero({
           </div>
           <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[620px]">
             <Image src={image} alt={imageAlt} fill fetchPriority="high" sizes="(max-width: 1023px) 100vw, 60vw" className="object-cover object-center" />
-            <div className="absolute bottom-5 left-5 rounded-full bg-[var(--surface)]/95 px-4 py-2 text-xs font-semibold text-[var(--text)] shadow-sm sm:bottom-8 sm:left-8">Dve jednotky. Jeden Pallov Dvor.</div>
+            {snow ? (
+              <>
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#1b2a20]/45 via-transparent to-[#1b2a20]/25" />
+                <Snowfall count={44} seed={3} />
+              </>
+            ) : null}
+            <div className="absolute bottom-5 left-5 z-10 rounded-full bg-[var(--surface)]/95 px-4 py-2 text-xs font-semibold text-[var(--text)] shadow-sm sm:bottom-8 sm:left-8">{imageBadge}</div>
           </div>
         </div>
       </section>
@@ -75,6 +91,7 @@ export function Hero({
         src={image}
       />
       <div className="hero-overlay absolute inset-0" />
+      {snow ? <Snowfall /> : null}
       {imageCredit ? (
         <p className="absolute bottom-3 right-4 z-20 max-w-[calc(100%-2rem)] rounded-full bg-black/30 px-3 py-1 text-right text-[11px] leading-5 text-white/72 backdrop-blur">
           <a

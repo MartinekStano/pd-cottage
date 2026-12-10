@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { christmasOffer, holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
 import { propertyImages, propertyPhotos } from "@/lib/photography";
 
 export const siteUrl = "https://www.pallovdvor.sk";
@@ -105,6 +106,19 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Cenník", href: "/cennik" },
+  ...(holidaySeason.enabled
+    ? [
+        {
+          label: "Vianoce a Silvester",
+          href: christmasOffer.path,
+          featured: true,
+          children: [
+            { label: "Vianočný pobyt", href: christmasOffer.path },
+            { label: "Silvester 2026", href: silvesterOffer.path },
+          ],
+        },
+      ]
+    : []),
   {
     label: "Atrakcie",
     href: "/atrakcie",
@@ -155,6 +169,22 @@ export const sitemapPages = [
     priority: 0.8,
     images: galleryImages.map((image) => image.src),
   },
+  ...(holidaySeason.enabled
+    ? ([
+        {
+          path: christmasOffer.path,
+          changeFrequency: "weekly",
+          priority: 0.85,
+          images: [images.dining],
+        },
+        {
+          path: silvesterOffer.path,
+          changeFrequency: "weekly",
+          priority: 0.85,
+          images: [images.saunaTub],
+        },
+      ] satisfies SitemapPage[])
+    : []),
   {
     path: "/cennik",
     changeFrequency: "weekly",
@@ -345,7 +375,7 @@ export const minimumStay = [
   "Mimo sezóny: minimálne 2 noci",
   "Leto, sviatky a prázdniny: minimálne 3 noci",
   "Sezóna: minimálne 3 noci",
-  "Silvester: balík na 3 noci pre celý objekt",
+  "Silvester: balík na 3 noci (30. 12. – 2. 1.) pre celý objekt alebo jednu jednotku",
 ];
 
 export const priceNotes = [

@@ -33,6 +33,8 @@ Hlavné podstránky sú v priečinku `app/`. Atrakcie sú rozdelené podľa sez�
 - `/atrakcie` – letné a zimné atrakcie v okolí,
 - `/aktualne-udalosti` – časovo obmedzený kalendár miestnych podujatí; aktuálne obsahuje december 2026 a sviatky do 5. januára 2027 (zostávajúci program a prebiehajúce výstavy, overené 10. decembra).
 
+Počas sviatkov 2026 web beží vo vianočnom vzhľade a má ponuky `/vianoce` a `/silvester`; všetko zapína a vypína `holidaySeason.enabled` v `lib/holiday-offers.ts` (popis v `instruction/pages/holiday-offers.md`).
+
 Dáta atrakcií sú v `lib/site-data.ts`. Udalosti sú v `lib/events-data.ts` a pred ďalším publikovaným obdobím ich treba overiť na stránkach organizátorov. Navigácia a sitemap zahŕňajú obe podstránky.
 
 ## Fotografie a zdroje

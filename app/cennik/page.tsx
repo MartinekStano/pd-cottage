@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CTASection } from "@/components/cta-section";
 import { Hero } from "@/components/hero";
 import { ImageCard } from "@/components/image-card";
 import { PriceCard } from "@/components/price-card";
 import { ResponsiveTable } from "@/components/responsive-table";
 import { SectionHeader } from "@/components/section-header";
+import { holidaySeason, silvesterOffer } from "@/lib/holiday-offers";
 import {
   images,
   minimumStay,
@@ -166,16 +168,27 @@ export default function PricingPage() {
             <SectionHeader
               eyebrow="Vybrané termíny"
               title="Silvestrovský pobyt"
-              text="Počas Silvestra sa odporúča prenájom celého objektu formou pobytového balíka. Sauna a vonkajšia kaďa môžu byť zahrnuté v cene balíka, aby bol pobyt pre hostí pohodlnejší."
+              text={`Silvestrovský balík na 3 noci (${silvesterOffer.dateLabel}) pre celú chatu alebo jednu jednotku. Sauna, vonkajšia kaďa a záverečné upratovanie sú v cene.`}
             />
-            <div className="mt-8">
-              <PriceCard
-                highlighted
-                title="Silvester - celý objekt"
-                price="1 390 € / 3 noci"
-                text="Kapacita až 16 osôb. Sauna a vonkajšia kaďa v cene. Vratná kaucia: 200 €."
-              />
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {silvesterOffer.packages.map((item, index) => (
+                <PriceCard
+                  highlighted={index === 0}
+                  key={item.title}
+                  price={`${item.price} / 3 noci`}
+                  text={`${item.capacity}. Vratná kaucia: 200 €.`}
+                  title={`Silvester – ${item.title.toLowerCase()}`}
+                />
+              ))}
             </div>
+            {holidaySeason.enabled ? (
+              <Link
+                className="mt-6 inline-block text-sm font-semibold text-[var(--accent)] underline underline-offset-8"
+                href={silvesterOffer.path}
+              >
+                Pozrieť silvestrovskú ponuku ↗
+              </Link>
+            ) : null}
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <ImageCard

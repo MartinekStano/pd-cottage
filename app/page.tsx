@@ -5,9 +5,11 @@ import { CTASection } from "@/components/cta-section";
 import { GuestReviewsSection } from "@/components/guest-reviews-section";
 import { FAQSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
+import { HolidayOffersSection } from "@/components/holiday-offers-section";
 import { PhotoSection } from "@/components/photo-section";
 import { SectionHeader } from "@/components/section-header";
 import { UnitOverview } from "@/components/unit-overview";
+import { holidaySeason } from "@/lib/holiday-offers";
 import { images, pageMetadata, site } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +22,8 @@ export default function Home() {
   return (
     <>
       <Hero
-        home eyebrow="Lutiše · Váš spoločný čas"
+        home eyebrow={holidaySeason.enabled ? "Lutiše · Vianoce a Silvester 2026" : "Lutiše · Váš spoločný čas"}
+        imageBadge={holidaySeason.enabled ? "Krásne Vianoce z Pallovho Dvora" : undefined}
         image={images.hero} imageAlt="Chata Pallov Dvor so súkromným dvorom v Lutišiach"
         title="Pallov Dvor"
         subtitle="Zostaňte o chvíľu dlhšie. Pri spoločných raňajkách, v teple sauny alebo len tak spolu. Vaše pokojné miesto v Lutišiach."
@@ -41,6 +44,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <HolidayOffersSection />
 
       <UnitOverview />
 

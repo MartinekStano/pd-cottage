@@ -17,6 +17,7 @@ Tento priečinok obsahuje upratané zadanie pre web chaty Pallov Dvor. Hlavný t
 - `pages/pricing.md` - Cenník.
 - `pages/attractions.md` - Atrakcie a zážitky v okolí.
 - `pages/events.md` - Aktuálne udalosti v okolí a pravidlá ich aktualizácie.
+- `pages/holiday-offers.md` - Vianoce a Silvester 2026: ponuky `/vianoce` a `/silvester`, vianočný vzhľad webu a jeho vypnutie.
 - `pages/wellness.md` - Wellness & Oddych.
 - `pages/contact.md` - Kontakt.
 - `_archive/source-instruction.md` - pôvodný veľký dokument, ponechaný ako záloha.

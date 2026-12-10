@@ -47,7 +47,9 @@ export function MobileMenu() {
               <div className="grid gap-1" key={item.href}>
                 <NavLink
                   activePaths={item.children.map((child) => child.href)}
-                  className={`${mobileLinkBase} ${mobileLinkPlain}`}
+                  className={`${mobileLinkBase} ${
+                    item.featured ? mobileLinkFeatured : mobileLinkPlain
+                  }`}
                   href={item.href}
                   onClick={closeMenu}
                 >

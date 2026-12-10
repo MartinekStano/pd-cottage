@@ -81,19 +81,15 @@ Silvestrovský pobyt
 
 Text:
 
-Počas Silvestra sa odporúča prenájom celého objektu formou pobytového balíka. Wellness môže byť zahrnutý v cene balíka, aby bol pobyt pre hostí atraktívnejší.
+Silvestrovský balík na 3 noci (30. 12. 2026 – 2. 1. 2027) pre celú chatu alebo jednu jednotku. Sauna, vonkajšia kaďa a záverečné upratovanie sú v cene.
 
-Cenová karta:
+Cenové karty (dáta v `lib/holiday-offers.ts`, `silvesterOffer`):
 
-- Silvester - celý objekt
-- 1 390 € / 3 noci
-- Kapacita až 16 osôb
-- Wellness v cene
+- Silvester – celý objekt: 1 390 € / 3 noci, obe jednotky, až 16 hostí
+- Silvester – jedna jednotka: 749 € / 3 noci, ML alebo PS, až 8 hostí
 - Vratná kaucia: 200 €
 
-Poznámka:
-
-Počas Silvestra, sviatkov a vybraných termínov môžu platiť individuálne ceny.
+Počas sviatočnej sezóny je pod kartami odkaz na podstránku `/silvester`. Podrobnosti a návrh ponuky: `holiday-offers.md`.
 
 ## Dôležité informácie
 

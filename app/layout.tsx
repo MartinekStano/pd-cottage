@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { AnimationObserver } from "@/components/animation-observer";
+import { HolidayBar } from "@/components/holiday-bar";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { holidaySeason } from "@/lib/holiday-offers";
 import { metadataBase, site, structuredData } from "@/lib/site-data";
 import "./globals.css";
 
@@ -30,13 +32,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sk" className="h-full scroll-smooth" data-scroll-behavior="smooth">
+    <html
+      lang="sk"
+      className="h-full scroll-smooth"
+      data-scroll-behavior="smooth"
+      data-season={holidaySeason.enabled ? "christmas" : undefined}
+    >
       <body className="flex min-h-full flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredDataScript }}
         />
         <AnimationObserver />
+        <HolidayBar />
         <SiteHeader />
         <main className="flex-1 pb-20 lg:pb-0">{children}</main>
         <MobileActionBar />

@@ -16,6 +16,13 @@
   --font-display: Georgia, "Times New Roman", serif;
   --background: var(--bg);
   --foreground: var(--text);
+  --gold: #d6b25e;
+}
+
+/* Vianočná sezóna: zapína sa v lib/holiday-offers.ts (holidaySeason.enabled). */
+html[data-season="christmas"] {
+  --accent: #9a2f26;
+  --clay: #a8342a;
 }
 
 @theme inline {
@@ -324,6 +331,54 @@ summary::-webkit-details-marker {
   }
 }
 
+/* Vianočná lišta a sneženie (lib/holiday-offers.ts, components/snowfall.tsx). */
+.holiday-bar {
+  background:
+    radial-gradient(circle at 12% 40%, rgba(214, 178, 94, 0.18), transparent 30%),
+    radial-gradient(circle at 88% 60%, rgba(214, 178, 94, 0.14), transparent 28%),
+    linear-gradient(90deg, #233126, #314234 50%, #233126);
+  border-bottom: 2px solid #8f2a22;
+}
+
+.snowfall {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: 100%;
+  animation: snow-fall var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.snowflake::before {
+  content: "";
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  opacity: var(--o);
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, calc(var(--s) * -2), 0);
+  }
+
+  to {
+    transform: translate3d(var(--drift), 100%, 0);
+  }
+}
+
 /* Reduced motion: drop movement, keep fades and color changes. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -332,6 +387,10 @@ summary::-webkit-details-marker {
 
   .hero-image {
     animation: none;
+  }
+
+  .snowfall {
+    display: none;
   }
 
   .hero-copy {

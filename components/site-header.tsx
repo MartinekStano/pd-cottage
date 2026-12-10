@@ -37,7 +37,9 @@ export function SiteHeader() {
               <div className="group relative" key={item.href}>
                 <NavLink
                   activePaths={item.children.map((child) => child.href)}
-                  className={`${desktopLinkBase} ${desktopLinkPlain} flex items-center gap-1.5`}
+                  className={`${desktopLinkBase} ${
+                    item.featured ? desktopLinkFeatured : desktopLinkPlain
+                  } flex items-center gap-1.5`}
                   href={item.href}
                 >
                   {item.label}

@@ -59,7 +59,14 @@ Web: celý objekt 1 390 € za 3 noci, sauna a kaďa v cene. Na Bookingu sa cel�
 - Kaucia 200 € sedí.
 - Do popisu ubytovania doplniť ceny wellness: kaďa 30 € / deň, sauna 25 € / deň, spolu 45 € / deň.
 
-## Rozhodnutia pred úpravou
+## Rozhodnuté 10. 12. 2026
+
+- **Web má nižšie ceny ako Booking.** Tabuľka v bode 1 sú ceny webu; na Bookingu nastav ceny s príplatkom (výšku určí majiteľ, napr. + 15 – 20 %). Dnešných približne + 40 % môže ostať, ak to majiteľ chce.
+- **Na Silvestra sa dá prenajať aj jedna jednotka.**
+- **Silvestrovský balík (návrh):** 30. 12. – 2. 1., 3 noci; web celý objekt 1 390 €, jednotka 749 €, sauna, kaďa a upratovanie v cene. Na Bookingu nastav pre tieto noci minimum 3 noci a cenu jednotky s príplatkom (napr. 749 € + 20 % ≈ 899 € za 3 noci). Podrobnosti v `../pages/holiday-offers.md`.
+- **Vianočný bonus** (sauna a kaďa v cene pri 3+ nociach 19. – 30. 12.) platí iba pre priame rezervácie.
+
+## Rozhodnutia pred úpravou (pôvodný zoznam)
 
 1. **Rovnaké ceny ako na webe, alebo príplatok na Bookingu?** Booking si z každej rezervácie strháva províziu podľa zmluvy. Pri rovnakých cenách ostane z rezervácie cez Booking menej ako z priamej. V EÚ Booking od 14. 11. 2024 (Akt o digitálnych trhoch) nesmie vyžadovať rovnaké ceny na vlastnom webe, takže vyššia cena na Bookingu je povolená. Dnešný rozdiel je asi +40 %, čo je výrazne viac ako bežná provízia. Ak má Booking ostať drahší, treba zvoliť príplatok (napr. + 15 – 20 %) a prepočítať tabuľku vyššie.
 2. **Ktoré 3 noci tvoria silvestrovský balík?** Napríklad 29. 12. – 1. 1. alebo 30. 12. – 2. 1. Web dátumy neuvádza; po rozhodnutí ich doplníme aj na web.
