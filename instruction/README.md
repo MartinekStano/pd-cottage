@@ -9,6 +9,7 @@ Tento priečinok obsahuje upratané zadanie pre web chaty Pallov Dvor. Hlavný t
 - `shared/brand-ui.md` - UI smer, typografia, farby, layout a komponentové pravidlá.
 - `shared/contact.md` - kontaktné údaje, formulár, mapa a pätička.
 - `shared/photo-map.md` - odporúčané použitie pripravených fotiek podľa stránok.
+- `shared/booking-ceny.md` - porovnanie cien webu a Booking.com (10. 12. 2026), čo nastaviť na Bookingu a otvorené rozhodnutia.
 - `pages/home.md` - Domov.
 - `pages/about.md` - O nás.
 - `pages/accommodation.md` - Ubytovanie.

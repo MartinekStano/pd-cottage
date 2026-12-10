@@ -12,6 +12,8 @@ Sekundárne CTA:
 
 - Poslať nezáväzný dopyt
 
+Platný cenník je na webe. Rozdiely voči Booking.com a postup ich zosúladenia sú v `../shared/booking-ceny.md`.
+
 ## Úvod
 
 Nadpis:
